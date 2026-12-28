@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClinicX - Hospital Management System</title>
+  <link rel="stylesheet" href="./src/styles/global.css">
+  <link rel="stylesheet" href="./src/styles/layout.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+  <link rel="stylesheet" href="./src/styles/pages.css">
+</head>
+<body>
+  <main class="login-layout" id="loginLayout">
+    <section class="branding-panel">
+      <div class="decor-top-arc" aria-hidden="true"></div>
+      <div class="decor-left-arc" aria-hidden="true"></div>
+
+      <div class="branding-content">
+        <header class="brand-header">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M12 5V19M5 12H19" stroke="#176D72" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-name">ClinicX</h1>
+            <p class="brand-subtitle">Hospital Management System</p>
+          </div>
+        </header>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="70" height="70" viewBox="0 0 48 48" fill="none">
+                <defs>
+                  <linearGradient id="plusGrad" x1="24" y1="6" x2="24" y2="42" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFFFFF"/>
+                    <stop offset="68%" stop-color="#EFF7F8"/>
+                    <stop offset="100%" stop-color="#CBE3E5"/>
+                  </linearGradient>
+                </defs>
+                <path d="M18.5 7.5C18.5 6.67157 19.1716 6 20 6H28C28.8284 6 29.5 6.67157 29.5 7.5V18.5H40.5C41.3284 18.5 42 19.1716 42 20V28C42 28.8284 41.3284 29.5 40.5 29.5H29.5V40.5C29.5 41.3284 28.8284 42 28 42H20C19.1716 42 18.5 41.3284 18.5 40.5V29.5H7.5C6.67157 29.5 6 28.8284 6 28V20C6 19.1716 6.67157 18.5 7.5 18.5H18.5V7.5Z" fill="#0D4347" fill-opacity="0.38" transform="translate(0 2.5)"/>
+                <path d="M18.5 7.5C18.5 6.67157 19.1716 6 20 6H28C28.8284 6 29.5 6.67157 29.5 7.5V18.5H40.5C41.3284 18.5 42 19.1716 42 20V28C42 28.8284 41.3284 29.5 40.5 29.5H29.5V40.5C29.5 41.3284 28.8284 42 28 42H20C19.1716 42 18.5 41.3284 18.5 40.5V29.5H7.5C6.67157 29.5 6 28.8284 6 28V20C6 19.1716 6.67157 18.5 7.5 18.5H18.5V7.5Z" fill="url(#plusGrad)"/>
+              </svg>
+            </div>
+            <p class="feature-label">Clinical Queue</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="68" height="68" viewBox="0 0 48 48" fill="none">
+                <path d="M13.5 8H10.5C8.567 8 7 9.567 7 11.5V19C7 26.1797 12.8203 32 20 32C27.1797 32 33 26.1797 33 19V11.5C33 9.567 31.433 8 29.5 8H26.5" stroke="#EDF6F7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13.5 5.5V10.5" stroke="#EDF6F7" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M26.5 5.5V10.5" stroke="#EDF6F7" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M20 32V34.5C20 38.6421 23.3579 42 27.5 42H29.5C33.6421 42 37 38.6421 37 34.5V28.5" stroke="#EDF6F7" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="37" cy="24" r="4.5" stroke="#EDF6F7" stroke-width="2.8"/>
+              </svg>
+            </div>
+            <p class="feature-label">Smart Triage</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon-box" aria-hidden="true">
+              <svg width="70" height="70" viewBox="0 0 48 48" fill="none">
+                <path d="M8 11C8 9.34315 9.34315 8 11 8H28C29.6569 8 31 9.34315 31 11V40H8V11Z" fill="#EDF6F6"/>
+                <path d="M16.5 17H22.5M19.5 14V20" stroke="#176D72" stroke-width="2.6" stroke-linecap="round"/>
+                <rect x="13" y="24.5" width="4" height="4" rx="0.7" fill="#176D72" fill-opacity="0.82"/>
+                <rect x="22" y="24.5" width="4" height="4" rx="0.7" fill="#176D72" fill-opacity="0.82"/>
+                <rect x="17" y="32" width="5" height="8" rx="0.7" fill="#176D72" fill-opacity="0.82"/>
+                <path d="M33.5 20L42 23.3V30.5C42 35.8 38.3 39.6 33.5 41.4C28.7 39.6 25 35.8 25 30.5V23.3L33.5 20Z" fill="#CFE5E7" stroke="#176D72" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M30.2 30.8L32.6 33.2L37.1 28.4" stroke="#176D72" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p class="feature-label">Multi-Branch</p>
+          </article>
+        </div>
+      </div>
+
+      <footer class="branding-footer">
+        <div class="footer-divider"></div>
+        <p class="footer-text">&copy; 2026 ClinicX Hospital Management System</p>
+      </footer>
+    </section>
+
+    <section class="login-panel">
+      <div class="login-card">
+        <div id="loginView">
+          <h2 class="card-title">Welcome Back</h2>
+          <p class="card-subtitle">Login securely using your registered mobile number.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="adminType">Admin Type</label>
+              <div class="select-wrapper">
+                <select id="adminType" name="adminType" class="form-select">
+                  <option value="Super Admin">Super Admin</option>
+                  <option value="Clinic Admin" selected>Clinic Admin</option>
+                  <option value="Receptionist">Receptionist</option>
+                  <option value="Doctor">Doctor</option>
+                </select>
+                <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="mobileNumber">Mobile Number</label>
+              <div class="phone-group" id="phoneGroup">
+                <div class="country-code-wrapper">
+                  <select id="countryCode" name="countryCode" class="country-code-select" aria-label="Country code">
+                    <option value="+91" selected>+91 (IN)</option>
+                    <option value="+1">+1 (US)</option>
+                    <option value="+44">+44 (UK)</option>
+                    <option value="+971">+971 (AE)</option>
+                  </select>
+                  <svg class="country-chevron" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M4 6L8 10L12 6" stroke="#176D72" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+
+                <div class="mobile-input-wrapper">
+                  <svg class="phone-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6.62 10.79A15.05 15.05 0 0 0 13.21 17.38L15.41 15.18C15.69 14.9 16.09 14.81 16.45 14.93C17.57 15.3 18.78 15.5 20.02 15.5C20.57 15.5 21.02 15.95 21.02 16.5V20C21.02 20.55 20.57 21 20.02 21C10.63 21 3.02 13.39 3.02 4C3.02 3.45 3.47 3 4.02 3H7.52C8.07 3 8.52 3.45 8.52 4C8.52 5.25 8.72 6.45 9.09 7.57C9.2 7.92 9.12 8.31 8.84 8.59L6.62 10.79Z" stroke="#9AA5AC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <input
+                    id="mobileNumber"
+                    name="mobileNumber"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="10"
+                    autocomplete="tel-national"
+                    class="mobile-input"
+                    placeholder="Enter 10-digit mobile number"
+                  >
+                </div>
+              </div>
+              <p class="validation-message" id="mobileError" role="alert"></p>
+            </div>
+
+            <button type="submit" class="primary-btn" id="getOtpBtn">
+              <span>Get OTP</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M9 4L13 8L9 12" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+
+          <div id="registerSection" class="register-section">
+            <div class="card-divider"></div>
+            <a href="#register-clinic" id="registerLink" class="register-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 21H21M5 21V7L12 3L19 7V21M9 21V16H15V21M9 10H15M12 7V13" stroke="#176D72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>New Clinic? Register Your Clinic</span>
+            </a>
+            <p class="status-message" id="registerMessage"></p>
+          </div>
+        </div>
+
+        <div id="otpView" class="otp-view" hidden>
+          <h2 class="card-title">Verify OTP</h2>
+          <p class="card-subtitle">
+            Enter the 4-digit OTP for <strong id="displayMobileNumber"></strong>.
+            <span class="mock-note">Demo mode only; no SMS has been sent.</span>
+          </p>
+
+          <form id="otpForm" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="otpDigit1">Enter 4-Digit OTP</label>
+              <div class="otp-inputs">
+                <input id="otpDigit1" class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 1" autocomplete="one-time-code">
+                <input id="otpDigit2" class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 2">
+                <input id="otpDigit3" class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 3">
+                <input id="otpDigit4" class="otp-input" type="text" inputmode="numeric" maxlength="1" aria-label="OTP digit 4">
+              </div>
+              <p class="validation-message" id="otpMessage" role="alert"></p>
+            </div>
+
+            <button type="submit" class="primary-btn" id="submitOtpBtn">
+              <span>Submit</span>
+            </button>
+          </form>
+
+          <div class="card-divider"></div>
+          <div class="otp-actions">
+            <button type="button" id="resendOtpBtn" class="text-action-btn">Resend OTP</button>
+            <button type="button" id="changeNumberBtn" class="text-action-btn">Change Number</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="registration-layout" id="registrationLayout" hidden>
+    <aside class="reg-branding-panel">
+      <div class="reg-dots-overlay" aria-hidden="true"></div>
+      <div class="reg-branding-inner">
+        <div class="reg-brand-header">
+          <div class="reg-brand-logo" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 5V19M5 12H19" stroke="#176D72" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="reg-brand-name">ClinicX.</span>
+        </div>
+
+        <div class="reg-hero-block">
+          <span class="reg-pill">
+            <span class="reg-pill-dot" aria-hidden="true"></span>
+            Hospital &amp; Clinic Management
+          </span>
+          <h1 class="reg-hero-title">Modern Care Management, Simplified.</h1>
+          <p class="reg-hero-desc">Streamline appointments, patient records, and daily clinic operations from one unified, secure healthcare platform.</p>
+        </div>
+
+        <div class="reg-clinic-media">
+          <div class="reg-image-frame">
+            <img src="./assets/images/clinic-interior.jpg" alt="Modern dental clinic interior with turquoise dental chair" class="reg-clinic-image">
+          </div>
+          <div class="reg-security-badge">
+            <span class="reg-shield-circle" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L19 6V11.5C19 16 15.9 19.8 12 21C8.1 19.8 5 16 5 11.5V6L12 3Z" fill="#E6F4F5" stroke="#176D72" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M9.2 12.1L11.1 14L14.9 10" stroke="#176D72" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="reg-badge-copy">
+              <strong>HIPAA-Ready</strong>
+              <span>&amp; Encrypted</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="reg-branding-footer">
+        <span>&copy; 2026 ClinicX Healthcare Systems</span>
+      </footer>
+
+      <svg class="reg-wave-edge" viewBox="0 0 60 900" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M26 0 C54 140 8 280 28 450 C48 620 4 760 28 900 L60 900 L60 0 Z" fill="#F6F9F8"/>
+      </svg>
+    </aside>
+
+    <div class="reg-content-panel">
+      <div class="reg-topbar">
+        <span class="reg-topbar-text">Already have an account?</span>
+        <button type="button" class="reg-login-pill" id="regTopLoginBtn">Login</button>
+      </div>
+
+      <div class="reg-card-host">
+        <div class="reg-card" id="regStep1Card">
+          <h2 class="reg-card-title">Register Your Clinic</h2>
+          <p class="reg-card-subtitle">Get started with ClinicX and manage your clinic with ease.</p>
+
+          <div class="reg-stepper" aria-label="Registration progress">
+            <div class="step-item is-active">
+              <div class="step-circle">1</div>
+              <span class="step-label">Clinic Details</span>
+            </div>
+            <div class="step-line step-line-partial"></div>
+            <div class="step-item">
+              <div class="step-circle">2</div>
+              <span class="step-label">Subscription Plan</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item">
+              <div class="step-circle">3</div>
+              <span class="step-label">Payment</span>
+            </div>
+          </div>
+
+          <form id="clinicDetailsForm" class="reg-form" novalidate>
+            <div class="reg-form-grid">
+              <div class="reg-field">
+                <label class="reg-label" for="regOwnerName">Name <span class="required-star">*</span></label>
+                <div class="reg-input-wrap" id="wrapOwnerName">
+                  <svg class="reg-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" stroke="#9AA5AC" stroke-width="1.8"/>
+                    <path d="M5 20C5 16.6863 8.13401 14 12 14C15.866 14 19 16.6863 19 20" stroke="#9AA5AC" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <input id="regOwnerName" type="text" class="reg-input" placeholder="Enter your full name" autocomplete="name">
+                </div>
+                <p class="validation-message" id="errOwnerName" role="alert"></p>
+              </div>
+
+              <div class="reg-field">
+                <label class="reg-label" for="regPhone">Phone Number <span class="required-star">*</span></label>
+                <div class="reg-input-wrap" id="wrapPhone">
+                  <svg class="reg-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6.62 10.79A15.05 15.05 0 0 0 13.21 17.38L15.41 15.18C15.69 14.9 16.09 14.81 16.45 14.93C17.57 15.3 18.78 15.5 20.02 15.5C20.57 15.5 21.02 15.95 21.02 16.5V20C21.02 20.55 20.57 21 20.02 21C10.63 21 3.02 13.39 3.02 4C3.02 3.45 3.47 3 4.02 3H7.52C8.07 3 8.52 3.45 8.52 4C8.52 5.25 8.72 6.45 9.09 7.57C9.2 7.92 9.12 8.31 8.84 8.59L6.62 10.79Z" stroke="#9AA5AC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <input id="regPhone" type="tel" inputmode="numeric" maxlength="10" class="reg-input" placeholder="Enter your phone number" autocomplete="tel-national">
+                </div>
+                <p class="validation-message" id="errPhone" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="reg-field">
+              <label class="reg-label" for="regClinicName">Clinic Name <span class="required-star">*</span></label>
+              <div class="reg-input-wrap" id="wrapClinicName">
+                <svg class="reg-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 21H21M5 21V8L12 4L19 8V21M9 21V16H15V21M12 8.5V12.5M10 10.5H14" stroke="#9AA5AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input id="regClinicName" type="text" class="reg-input" placeholder="Enter clinic name">
+              </div>
+              <p class="validation-message" id="errClinicName" role="alert"></p>
+            </div>
+
+            <div class="reg-form-grid">
+              <div class="reg-field">
+                <label class="reg-label" for="regCity">City <span class="required-star">*</span></label>
+                <div class="reg-input-wrap" id="wrapCity">
+                  <svg class="reg-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21C12 21 19 14.97 19 9.5C19 5.91015 15.866 3 12 3C8.13401 3 5 5.91015 5 9.5C5 14.97 12 21 12 21Z" stroke="#9AA5AC" stroke-width="1.8" stroke-linejoin="round"/>
+                    <circle cx="12" cy="9.5" r="2.5" stroke="#9AA5AC" stroke-width="1.8"/>
+                  </svg>
+                  <input id="regCity" type="text" class="reg-input" placeholder="Enter city" autocomplete="address-level2">
+                </div>
+                <p class="validation-message" id="errCity" role="alert"></p>
+              </div>
+
+              <div class="reg-field">
+                <label class="reg-label" for="regArea">Area <span class="required-star">*</span></label>
+                <div class="reg-input-wrap" id="wrapArea">
+                  <svg class="reg-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M9 18L3 20V6L9 4M9 18L15 20M9 18V4M15 20L21 18V4L15 6M15 20V6M9 4L15 6" stroke="#9AA5AC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <input id="regArea" type="text" class="reg-input" placeholder="Enter area or locality">
+                </div>
+                <p class="validation-message" id="errArea" role="alert"></p>
+              </div>
+            </div>
+
+            <div class="reg-footer-actions">
+              <p class="reg-inline-login">
+                Already have an account?
+                <button type="button" class="reg-inline-link" id="regInlineLoginBtn">Login</button>
+              </p>
+              <button type="submit" class="reg-primary-btn" id="step1NextBtn">
+                <span>Next</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M9 4L13 8L9 12" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="reg-card reg-card-step2" id="regStep2Card" hidden>
+          <h2 class="reg-card-title">Choose Your Clinic Subscription</h2>
+          <p class="reg-card-subtitle">Select a subscription plan that suits your clinic and manage your doctors with ClinicX.</p>
+
+          <div class="reg-stepper" aria-label="Registration progress">
+            <div class="step-item is-completed">
+              <div class="step-circle">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="step-label">Clinic Details</span>
+            </div>
+            <div class="step-line step-line-done"></div>
+            <div class="step-item is-active">
+              <div class="step-circle">2</div>
+              <span class="step-label">Subscription Plan</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item">
+              <div class="step-circle">3</div>
+              <span class="step-label">Payment</span>
+            </div>
+          </div>
+
+          <div class="plan-grid">
+            <div class="plan-card is-selected" data-plan="6m" role="button" tabindex="0" aria-pressed="true">
+              <div class="plan-card-top">
+                <h3 class="plan-name">6 Months Plan</h3>
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="plan-price">
+                <strong>&#8377;5,000</strong>
+                <span>/ 6 months</span>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="#176D72" stroke-width="1.9"/>
+                    <path d="M12 7V12L15 14" stroke="#176D72" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                  <span>Duration: <strong>6 Months</strong></span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="9" r="3.5" stroke="#176D72" stroke-width="1.9"/>
+                    <path d="M3 19C3 16.2386 5.68629 14 9 14C12.3137 14 15 16.2386 15 19" stroke="#176D72" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M16 7.5C17.6569 7.5 19 8.84315 19 10.5C19 11.6 18.4 12.6 17.5 13.1M21 19C21 17 19.7 15.3 17.8 14.6" stroke="#176D72" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span>Included: <strong>2 Doctors</strong></span>
+                </li>
+              </ul>
+              <button type="button" class="plan-select-btn" data-select-plan="6m">Selected &#10003;</button>
+            </div>
+
+            <div class="plan-card" data-plan="12m" role="button" tabindex="0" aria-pressed="false">
+              <span class="plan-best-badge">Best Value</span>
+              <div class="plan-card-top">
+                <h3 class="plan-name">1 Year Plan</h3>
+                <span class="plan-check" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
+                    <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="plan-price">
+                <strong>&#8377;10,000</strong>
+                <span>/ 12 months</span>
+              </div>
+              <ul class="plan-features">
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="#176D72" stroke-width="1.9"/>
+                    <path d="M12 7V12L15 14" stroke="#176D72" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                  <span>Duration: <strong>12 Months</strong></span>
+                </li>
+                <li>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="9" cy="9" r="3.5" stroke="#176D72" stroke-width="1.9"/>
+                    <path d="M3 19C3 16.2386 5.68629 14 9 14C12.3137 14 15 16.2386 15 19" stroke="#176D72" stroke-width="1.9" stroke-linecap="round"/>
+                    <path d="M16 7.5C17.6569 7.5 19 8.84315 19 10.5C19 11.6 18.4 12.6 17.5 13.1M21 19C21 17 19.7 15.3 17.8 14.6" stroke="#176D72" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span>Included: <strong>4 Doctors</strong></span>
+                </li>
+              </ul>
+              <button type="button" class="plan-select-btn" data-select-plan="12m">Select Plan</button>
+            </div>
+          </div>
+
+          <div class="extra-doctors-box">
+            <div class="extra-doctors-info">
+              <div class="extra-doctors-title-row">
+                <h3 class="extra-doctors-title">Add Extra Doctors</h3>
+                <span class="extra-price-pill">&#8377;500 per doctor</span>
+              </div>
+              <p class="extra-doctors-desc">Need to manage more doctors? Add additional doctor slots to your selected subscription plan.</p>
+            </div>
+            <div class="extra-doctors-control">
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn qty-minus" id="decreaseDoctorBtn" aria-label="Decrease extra doctors" disabled>&#8722;</button>
+                <span class="qty-value" id="extraDoctorCount">0</span>
+                <button type="button" class="qty-btn qty-plus" id="increaseDoctorBtn" aria-label="Increase extra doctors">+</button>
+              </div>
+              <span class="extra-cost-preview" id="extraDoctorPreview">+ &#8377;0</span>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-card-head">
+              <span class="summary-heading">SUBSCRIPTION SUMMARY</span>
+              <span class="summary-capacity-pill" id="summaryCapacityPill">Total: 2 Doctors</span>
+            </div>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span id="summaryPlanLabel">Selected Plan (6 Months Plan)</span>
+                <strong id="summaryPlanPrice">&#8377;5,000</strong>
+              </div>
+              <div class="summary-row">
+                <span>Included Doctors</span>
+                <span id="summaryIncludedDoctors">2 Doctors</span>
+              </div>
+              <div class="summary-row">
+                <span>Extra Doctors</span>
+                <span id="summaryExtraDoctors">0</span>
+              </div>
+              <div class="summary-row">
+                <span>Additional Doctor Cost</span>
+                <span id="summaryExtraCost">&#8377;0</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row summary-row-emphasis">
+                <span>Total Doctor Capacity</span>
+                <strong id="summaryTotalCapacity">2 Doctors</strong>
+              </div>
+              <div class="summary-row summary-row-total">
+                <span>Final Total Amount</span>
+                <strong id="summaryFinalAmount">&#8377;5,000</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="reg-footer-actions">
+            <button type="button" class="reg-back-btn" id="backToStep1Btn">&#8592; Back to Registration</button>
+            <button type="button" class="reg-primary-btn" id="proceedToPayBtn">
+              <span>Proceed to Pay</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M9 4L13 8L9 12" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reg-card reg-card-step3" id="regStep3Card" hidden>
+          <div class="reg-stepper" aria-label="Registration progress">
+            <div class="step-item is-completed">
+              <div class="step-circle">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="step-label">Clinic Details</span>
+            </div>
+            <div class="step-line step-line-done"></div>
+            <div class="step-item is-completed">
+              <div class="step-circle">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="step-label">Subscription Plan</span>
+            </div>
+            <div class="step-line step-line-done"></div>
+            <div class="step-item is-active">
+              <div class="step-circle">3</div>
+              <span class="step-label">Payment</span>
+            </div>
+          </div>
+
+          <h2 class="reg-card-title">Complete Your Payment</h2>
+          <p class="reg-card-subtitle">Choose your preferred payment method to activate your ClinicX subscription.</p>
+
+          <form id="paymentForm" novalidate>
+            <div class="payment-grid">
+              <div class="payment-methods-col">
+                <div class="payment-col-head">
+                  <span class="payment-section-title">SELECT PAYMENT METHOD</span>
+                  <span class="payment-section-hint">Choose 1 option</span>
+                </div>
+
+                <div class="payment-options">
+                  <label class="payment-option-card" data-method="card">
+                    <input type="radio" name="paymentMethod" value="Credit Card" class="payment-radio-native">
+                    <span class="payment-icon-box" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#176D72" stroke-width="1.8"/>
+                        <path d="M3 10H21" stroke="#176D72" stroke-width="1.8"/>
+                        <path d="M7 15H11" stroke="#176D72" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                    </span>
+                    <span class="payment-option-body">
+                      <strong>Credit Card</strong>
+                      <span class="payment-tags">
+                        <span class="card-tag">Visa</span>
+                        <span class="card-tag">Mastercard</span>
+                        <span class="card-tag">Amex</span>
+                      </span>
+                    </span>
+                    <span class="payment-radio-ring" aria-hidden="true"></span>
+                  </label>
+
+                  <label class="payment-option-card" data-method="bank">
+                    <input type="radio" name="paymentMethod" value="Debit Card / Internet Banking" class="payment-radio-native">
+                    <span class="payment-icon-box" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 9.5L12 4L21 9.5H3ZM5 12V18M9.5 12V18M14.5 12V18M19 12V18M3 20H21" stroke="#176D72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="payment-option-body">
+                      <strong>Debit Card / Internet Banking</strong>
+                      <span class="payment-option-desc">RuPay, Visa Debit &amp; All Major Indian Banks</span>
+                    </span>
+                    <span class="payment-radio-ring" aria-hidden="true"></span>
+                  </label>
+
+                  <label class="payment-option-card" data-method="upi">
+                    <input type="radio" name="paymentMethod" value="UPI" class="payment-radio-native">
+                    <span class="payment-icon-box" aria-hidden="true">
+                      <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                        <rect x="6" y="3" width="12" height="18" rx="2.5" stroke="#176D72" stroke-width="1.8"/>
+                        <path d="M10.5 17.5H13.5" stroke="#176D72" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M12 13V8M9.5 10.5L12 8L14.5 10.5" stroke="#176D72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </span>
+                    <span class="payment-option-body">
+                      <strong>UPI</strong>
+                      <span class="payment-option-desc">Google Pay, PhonePe, Paytm &amp; BHIM</span>
+                    </span>
+                    <span class="payment-radio-ring" aria-hidden="true"></span>
+                  </label>
+                </div>
+
+                <div class="payment-preview-box" id="paymentPreviewPlaceholder">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="#6B7A82" stroke-width="1.8"/>
+                    <path d="M12 11V16M12 8V8.1" stroke="#6B7A82" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                  <p>Select a payment method above to preview checkout details.</p>
+                </div>
+
+                <div class="payment-details-panel" id="previewCreditCard" hidden>
+                  <p class="preview-badge-text">Frontend Card Details Preview</p>
+                  <div class="reg-field">
+                    <label class="reg-label" for="cardNumberInput">Card Number <span class="required-star">*</span></label>
+                    <input id="cardNumberInput" type="text" inputmode="numeric" maxlength="19" class="reg-plain-input" placeholder="1234 5678 9012 3456">
+                  </div>
+                  <div class="reg-form-grid">
+                    <div class="reg-field">
+                      <label class="reg-label" for="cardExpiryInput">Expiry Date <span class="required-star">*</span></label>
+                      <input id="cardExpiryInput" type="text" inputmode="numeric" maxlength="5" class="reg-plain-input" placeholder="MM/YY">
+                    </div>
+                    <div class="reg-field">
+                      <label class="reg-label" for="cardCvvInput">CVV <span class="required-star">*</span></label>
+                      <input id="cardCvvInput" type="password" inputmode="numeric" maxlength="4" class="reg-plain-input" placeholder="123">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="payment-details-panel" id="previewBank" hidden>
+                  <p class="preview-badge-text">Frontend Bank Selection Preview</p>
+                  <div class="reg-field">
+                    <label class="reg-label" for="bankSelect">Select Bank <span class="required-star">*</span></label>
+                    <div class="select-wrapper">
+                      <select id="bankSelect" class="reg-select">
+                        <option value="">Choose your bank</option>
+                        <option value="State Bank of India">State Bank of India</option>
+                        <option value="HDFC Bank">HDFC Bank</option>
+                        <option value="ICICI Bank">ICICI Bank</option>
+                        <option value="Axis Bank">Axis Bank</option>
+                        <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                        <option value="Punjab National Bank">Punjab National Bank</option>
+                        <option value="Bank of Baroda">Bank of Baroda</option>
+                      </select>
+                      <svg class="select-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4 6L8 10L12 6" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="payment-details-panel" id="previewUpi" hidden>
+                  <p class="preview-badge-text">Frontend UPI Details Preview</p>
+                  <div class="reg-field">
+                    <label class="reg-label" for="upiIdInput">UPI ID <span class="required-star">*</span></label>
+                    <input id="upiIdInput" type="text" class="reg-plain-input" placeholder="example@upi">
+                  </div>
+                </div>
+
+                <p class="validation-message" id="paymentError" role="alert"></p>
+              </div>
+
+              <div class="payment-summary-col">
+                <div class="payment-summary-card">
+                  <div class="summary-card-head">
+                    <span class="summary-heading">PAYMENT SUMMARY</span>
+                    <span class="ui-preview-pill">UI Preview</span>
+                  </div>
+                  <div class="summary-rows">
+                    <div class="summary-row">
+                      <span>Selected Plan</span>
+                      <strong id="paySummaryPlan">6 Months Plan</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>Duration</span>
+                      <strong id="paySummaryDuration">6 Months</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>Included Doctors</span>
+                      <strong id="paySummaryIncluded">2 Doctors</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>Additional Doctors</span>
+                      <strong id="paySummaryExtra">0 Doctors (&#8377;0)</strong>
+                    </div>
+                    <div class="summary-row">
+                      <span>Payment Method</span>
+                      <strong class="summary-method-value" id="paySummaryMethod">Not selected</strong>
+                    </div>
+                    <div class="summary-divider"></div>
+                    <div class="summary-row summary-row-total">
+                      <span>Final Payable Amount</span>
+                      <strong id="paySummaryTotal">&#8377;5,000</strong>
+                    </div>
+                  </div>
+                  <div class="gateway-note">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <rect x="5" y="11" width="14" height="10" rx="2" stroke="#176D72" stroke-width="1.8"/>
+                      <path d="M8 11V8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8V11" stroke="#176D72" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                    <span>Your payment is processed securely through a payment gateway.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="reg-footer-actions">
+              <button type="button" class="reg-back-btn" id="backToStep2Btn">&#8592; Back to Subscription</button>
+              <button type="submit" class="reg-primary-btn" id="payNowBtn">
+                <span>Pay Now</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M9 4L13 8L9 12" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="reg-card reg-card-success" id="regSuccessCard" hidden>
+          <div class="success-icon-circle" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5L9.5 17L19 7" stroke="#176D72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="reg-card-title">Registration Completed</h2>
+          <p class="reg-card-subtitle">Your clinic registration workflow has been completed in demonstration mode.</p>
+          <div class="demo-disclaimer">
+            This is a frontend-only demonstration. No actual payment has been processed and no clinic account has been stored.
+          </div>
+
+          <div class="success-summary">
+            <div class="summary-row">
+              <span>Clinic Name</span>
+              <strong id="doneClinicName"></strong>
+            </div>
+            <div class="summary-row">
+              <span>Owner Name</span>
+              <strong id="doneOwnerName"></strong>
+            </div>
+            <div class="summary-row">
+              <span>Phone Number</span>
+              <strong id="donePhone"></strong>
+            </div>
+            <div class="summary-row">
+              <span>Location</span>
+              <strong id="doneLocation"></strong>
+            </div>
+            <div class="summary-divider"></div>
+            <div class="summary-row">
+              <span>Selected Plan</span>
+              <strong id="donePlan"></strong>
+            </div>
+            <div class="summary-row">
+              <span>Total Doctor Capacity</span>
+              <strong id="doneCapacity"></strong>
+            </div>
+            <div class="summary-row">
+              <span>Payment Method</span>
+              <strong id="doneMethod"></strong>
+            </div>
+            <div class="summary-row summary-row-total">
+              <span>Amount (Demo)</span>
+              <strong id="doneTotal"></strong>
+            </div>
+          </div>
+
+          <div class="success-actions">
+            <button type="button" class="reg-primary-btn" id="successBackToLoginBtn">Back to Login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sa-layout" id="superAdminLayout" hidden>
+    <div class="sa-backdrop" id="saBackdrop" hidden></div>
+
+    <aside class="sa-sidebar" id="saSidebar" aria-label="Super Admin navigation">
+      <div class="sa-sidebar-top">
+        <div class="sa-brand">
+          <div class="sa-brand-logo" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 5V19M5 12H19" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="sa-brand-copy">
+            <span class="sa-brand-name">ClinicX</span>
+            <span class="sa-brand-sub">Hospital Management System</span>
+          </div>
+        </div>
+
+        <nav class="sa-nav">
+          <button type="button" class="sa-nav-item is-active" data-sa-section="dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.6" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="sa-nav-item" data-sa-section="pending">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9 4.5V3.5C9 2.95 9.45 2.5 10 2.5H14C14.55 2.5 15 2.95 15 3.5V4.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M9 10H15M9 14H15M9 17.5H12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Pending Clinic Requests</span>
+          </button>
+
+          <button type="button" class="sa-nav-item" data-sa-section="existing">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 21H20M6 21V6C6 4.9 6.9 4 8 4H16C17.1 4 18 4.9 18 6V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M10 8H11M13 8H14M10 12H11M13 12H14M10 21V16H14V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span>Existing Clinics</span>
+          </button>
+
+          <button type="button" class="sa-nav-item" data-sa-section="history">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 12C3 7.03 7.03 3 12 3C16.97 3 21 7.03 21 12C21 16.97 16.97 21 12 21C8.32 21 5.15 18.79 3.76 15.63" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M3 7.5V12H7.5M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Subscription History</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sa-sidebar-bottom">
+        <div class="sa-portal-card">
+          <div class="sa-portal-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L19 6V11.5C19 16 15.9 19.8 12 21C8.1 19.8 5 16 5 11.5V6L12 3Z" stroke="#176D72" stroke-width="1.9" stroke-linejoin="round"/>
+              <path d="M9.2 12L11.1 13.9L14.8 10.1" stroke="#176D72" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Super Admin Portal</span>
+          </div>
+          <p class="sa-portal-desc" id="saPortalDesc">Platform overview &amp; activity</p>
+        </div>
+
+        <button type="button" class="sa-logout-btn" id="saLogoutBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 4H6C4.9 4 4 4.9 4 6V18C4 19.1 4.9 20 6 20H10M15 8L19 12L15 16M9 12H19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sa-main-shell">
+      <header class="sa-topbar">
+        <div class="sa-topbar-left">
+          <button type="button" class="sa-menu-btn" id="saMenuBtn" aria-label="Toggle navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 7H20M4 12H20M4 17H20" stroke="#202A2A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <div class="sa-global-search-wrap">
+            <svg class="sa-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="#7E8A8A" stroke-width="1.9"/>
+              <path d="M20 20L16.4 16.4" stroke="#7E8A8A" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="saGlobalSearch" class="sa-global-search" placeholder="Quick search clinics..." autocomplete="off">
+            <div class="sa-global-results" id="saGlobalResults" hidden></div>
+          </div>
+        </div>
+
+        <div class="sa-topbar-right">
+          <div class="sa-notif-wrap">
+            <button type="button" class="sa-icon-btn" id="saNotifBtn" aria-label="Notifications">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 16V11C18 7.69 15.31 5 12 5C8.69 5 6 7.69 6 11V16L4 18H20L18 16Z" stroke="#202A2A" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M10 18C10 19.1 10.9 20 12 20C13.1 20 14 19.1 14 18" stroke="#202A2A" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span class="sa-notif-dot" id="saNotifDot"></span>
+            </button>
+            <div class="sa-notif-popover" id="saNotifPopover" hidden></div>
+          </div>
+
+          <div class="sa-profile">
+            <div class="sa-avatar">SA</div>
+            <div class="sa-profile-info">
+              <span class="sa-profile-name">Super Admin</span>
+              <span class="sa-profile-org">ClinicX HQ</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="sa-content">
+        <div class="sa-error-banner" id="saErrorBanner" role="alert" hidden>
+          <div class="sa-error-banner-body">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#B42318" stroke-width="1.8"/>
+              <path d="M12 8V13M12 16V16.1" stroke="#B42318" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="saErrorBannerText">Simulated error state: Unable to sync clinic records right now. Demonstration data remains available.</span>
+          </div>
+          <div class="sa-error-banner-actions">
+            <button type="button" class="sa-btn-ghost-sm" id="saErrorRetryBtn">Retry</button>
+            <button type="button" class="sa-btn-ghost-sm" id="saErrorDismissBtn">Dismiss</button>
+          </div>
+        </div>
+
+        <section class="sa-section" id="saDashboardView">
+          <div class="sa-page-head">
+            <div>
+              <div class="sa-title-row">
+                <h1 class="sa-page-title">Dashboard</h1>
+                <span class="sa-demo-badge">Demo Data</span>
+              </div>
+              <p class="sa-page-subtitle">Monitor clinic registrations and manage the ClinicX platform.</p>
+            </div>
+            <div class="sa-head-actions">
+              <button type="button" class="sa-outline-btn" id="dashGoPendingBtn">Review Pending Requests</button>
+            </div>
+          </div>
+
+          <div class="sa-kpi-grid sa-kpi-grid-3">
+            <article class="sa-kpi-card is-tint">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Total Registered Clinics</span>
+                <span class="sa-kpi-icon is-teal" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 21H20M6 21V6C6 4.9 6.9 4 8 4H16C17.1 4 18 4.9 18 6V21M10 9H14M12 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="dashTotalClinics">0</strong>
+              <p class="sa-kpi-note" id="dashTotalClinicsNote">All clinics and requests</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Pending Clinic Requests</span>
+                <span class="sa-kpi-icon is-amber" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="dashPendingCount">0</strong>
+              <p class="sa-kpi-note">Awaiting Super Admin review</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Approved Clinics</span>
+                <span class="sa-kpi-icon is-teal" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M8.5 12.2L10.9 14.6L15.6 9.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="dashApprovedCount">0</strong>
+              <p class="sa-kpi-note">Verified on ClinicX platform</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Active Subscriptions</span>
+                <span class="sa-kpi-icon is-green" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M9 12L11 14L15.5 9.5M12 3L19 6V11.5C19 16 15.9 19.8 12 21C8.1 19.8 5 16 5 11.5V6L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="dashActiveSubs">0</strong>
+              <p class="sa-kpi-note">Approved clinics with active plan</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Inactive Subscriptions</span>
+                <span class="sa-kpi-icon is-red" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M12 8V13M12 16V16.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="dashInactiveSubs">0</strong>
+              <p class="sa-kpi-note">Pending plan or renewal needed</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Declined Requests</span>
+                <span class="sa-kpi-icon is-red" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M9.5 9.5L14.5 14.5M14.5 9.5L9.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="dashDeclinedCount">0</strong>
+              <p class="sa-kpi-note" id="dashHoldNote">0 requests currently on hold</p>
+            </article>
+          </div>
+
+          <div class="sa-dashboard-grid">
+            <div class="sa-card">
+              <div class="sa-card-head">
+                <div>
+                  <h2 class="sa-card-title">Recent Clinic Registration Activity</h2>
+                  <p class="sa-card-sub">Latest clinic applications submitted to the platform.</p>
+                </div>
+                <button type="button" class="sa-link-btn" id="dashViewAllPendingBtn">Pending Clinic Requests &rarr;</button>
+              </div>
+              <div class="sa-table-wrap">
+                <table class="sa-table sa-table-compact">
+                  <thead>
+                    <tr>
+                      <th>CLINIC NAME</th>
+                      <th>OWNER NAME</th>
+                      <th>CITY</th>
+                      <th>STATUS</th>
+                      <th>SUBMITTED</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashRecentBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="sa-card">
+              <div class="sa-card-head">
+                <div>
+                  <h2 class="sa-card-title">Subscription Overview</h2>
+                  <p class="sa-card-sub">Active vs. inactive approved clinic plans.</p>
+                </div>
+              </div>
+              <div class="sa-sub-overview" id="dashSubOverview"></div>
+              <button type="button" class="sa-outline-btn sa-full-btn" id="dashViewHistoryBtn">Open Subscription History &rarr;</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="sa-section" id="saPendingView" hidden>
+          <div class="sa-page-head">
+            <div>
+              <div class="sa-title-row">
+                <h1 class="sa-page-title">Pending Clinic Requests</h1>
+                <span class="sa-demo-badge">Demo Data</span>
+              </div>
+              <p class="sa-page-subtitle">Review and manage clinic registration requests submitted to ClinicX.</p>
+            </div>
+          </div>
+
+          <div class="sa-kpi-grid sa-kpi-grid-3">
+            <article class="sa-kpi-card is-tint">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Pending Requests</span>
+                <span class="sa-kpi-icon is-teal" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M12 7.5V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="pendingKpiCount">0</strong>
+              <p class="sa-kpi-note">Awaiting Super Admin approval</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">On Hold</span>
+                <span class="sa-kpi-icon is-amber" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M10 9V15M14 9V15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="holdKpiCount">0</strong>
+              <p class="sa-kpi-note">Verification or documents pending</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">Declined</span>
+                <span class="sa-kpi-icon is-red" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M9.5 9.5L14.5 14.5M14.5 9.5L9.5 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="declinedKpiCount">0</strong>
+              <p class="sa-kpi-note">Rejected registration requests</p>
+            </article>
+          </div>
+
+          <div class="sa-card">
+            <div class="sa-table-toolbar">
+              <div class="sa-toolbar-left">
+                <h2 class="sa-card-title">Clinic Registration Requests</h2>
+                <div class="sa-tabs" role="tablist" aria-label="Request status tabs">
+                  <button type="button" class="sa-tab is-active" data-pending-tab="Pending" role="tab" aria-selected="true">Pending</button>
+                  <button type="button" class="sa-tab" data-pending-tab="Hold" role="tab" aria-selected="false">Hold</button>
+                  <button type="button" class="sa-tab" data-pending-tab="Declined" role="tab" aria-selected="false">Declined</button>
+                </div>
+              </div>
+
+              <div class="sa-filter-search-wrap">
+                <svg class="sa-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="#7E8A8A" stroke-width="1.9"/>
+                  <path d="M20 20L16.4 16.4" stroke="#7E8A8A" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                <input type="text" id="pendingSearchInput" class="sa-filter-search" placeholder="Filter name, clinic, city, area...">
+              </div>
+            </div>
+
+            <div class="sa-table-wrap sa-table-wrap-actions">
+              <table class="sa-table">
+                <thead>
+                  <tr>
+                    <th>NAME</th>
+                    <th>CLINIC NAME</th>
+                    <th>CITY</th>
+                    <th>AREA</th>
+                    <th>STATUS</th>
+                    <th class="sa-col-right">ACTION</th>
+                  </tr>
+                </thead>
+                <tbody id="pendingTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="sa-pagination-bar">
+              <span class="sa-page-info" id="pendingPageInfo">Showing 0 of 0 requests</span>
+              <div class="sa-pagination" id="pendingPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sa-section" id="saExistingView" hidden>
+          <div class="sa-page-head">
+            <div>
+              <div class="sa-title-row">
+                <h1 class="sa-page-title">Existing Clinics</h1>
+                <span class="sa-demo-badge">Demo Data</span>
+              </div>
+              <p class="sa-page-subtitle">View and manage clinics approved on the ClinicX platform.</p>
+            </div>
+            <div class="sa-head-actions">
+              <button type="button" class="sa-outline-btn" id="existingRefreshBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 11C19.5 6.9 16.1 3.7 12 3.7C8.4 3.7 5.3 6 4.3 9.3M4 5V9.5H8.5M4 13C4.5 17.1 7.9 20.3 12 20.3C15.6 20.3 18.7 18 19.7 14.7M20 19V14.5H15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Refresh</span>
+              </button>
+              <button type="button" class="sa-outline-btn" id="existingErrorBtn">Test Error State</button>
+            </div>
+          </div>
+
+          <div class="sa-wide-search-wrap">
+            <svg class="sa-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="#7E8A8A" stroke-width="1.9"/>
+              <path d="M20 20L16.4 16.4" stroke="#7E8A8A" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+            <input type="text" id="existingSearchInput" class="sa-wide-search" placeholder="Search by owner name, clinic name, city, area or status...">
+          </div>
+
+          <div class="sa-kpi-grid sa-kpi-grid-3">
+            <article class="sa-kpi-card is-tint">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label sa-kpi-upper">Total Approved Clinics</span>
+                <span class="sa-kpi-icon is-teal" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 21H20M6 21V6C6 4.9 6.9 4 8 4H16C17.1 4 18 4.9 18 6V21M10 9H11M13 9H14M10 13H11M13 13H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="existingTotalKpi">0</strong>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label sa-kpi-upper">Active Subscriptions</span>
+                <span class="sa-kpi-icon is-green" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M8.5 12.2L10.9 14.6L15.6 9.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="existingActiveKpi">0</strong>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label sa-kpi-upper">Inactive Subscriptions</span>
+                <span class="sa-kpi-icon is-red" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M12 8V13M12 16V16.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="existingInactiveKpi">0</strong>
+            </article>
+          </div>
+
+          <div class="sa-card">
+            <div class="sa-card-head">
+              <div>
+                <h2 class="sa-card-title">Registered Clinics</h2>
+                <p class="sa-card-sub">Click any row or clinic name to inspect details and subscription history.</p>
+              </div>
+              <span class="sa-count-label" id="existingClinicCountLabel">0 clinics</span>
+            </div>
+
+            <div class="sa-table-wrap">
+              <table class="sa-table">
+                <thead>
+                  <tr>
+                    <th>NAME</th>
+                    <th>CLINIC NAME</th>
+                    <th>CITY</th>
+                    <th>AREA</th>
+                    <th>SUBSCRIPTION STATUS</th>
+                    <th>CLINIC REGISTRATION STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="existingTableBody"></tbody>
+              </table>
+            </div>
+
+            <div class="sa-pagination-bar">
+              <span class="sa-page-info" id="existingPageInfo">Showing 0 of 0 approved clinics</span>
+              <div class="sa-pagination" id="existingPagination"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sa-section" id="saHistoryView" hidden>
+          <div class="sa-page-head">
+            <div>
+              <div class="sa-title-row">
+                <h1 class="sa-page-title">Clinic Details &amp; Subscription History</h1>
+                <span class="sa-demo-badge">Demo Data</span>
+              </div>
+              <p class="sa-page-subtitle">View clinic information, current subscription details and previous subscription transactions.</p>
+            </div>
+            <div class="sa-head-actions">
+              <button type="button" class="sa-outline-btn" id="historyRefreshBtn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M20 11C19.5 6.9 16.1 3.7 12 3.7C8.4 3.7 5.3 6 4.3 9.3M4 5V9.5H8.5M4 13C4.5 17.1 7.9 20.3 12 20.3C15.6 20.3 18.7 18 19.7 14.7M20 19V14.5H15.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Refresh</span>
+              </button>
+              <button type="button" class="sa-outline-btn" id="historyErrorBtn">Test Error</button>
+            </div>
+          </div>
+
+          <div class="sa-history-layout">
+            <aside class="sa-clinic-picker">
+              <div class="sa-picker-head">
+                <h2 class="sa-picker-title">All Clinics</h2>
+                <span class="sa-demo-badge" id="historyClinicCount">0</span>
+              </div>
+              <div class="sa-filter-search-wrap sa-picker-search-wrap">
+                <svg class="sa-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" stroke="#7E8A8A" stroke-width="1.9"/>
+                  <path d="M20 20L16.4 16.4" stroke="#7E8A8A" stroke-width="1.9" stroke-linecap="round"/>
+                </svg>
+                <input type="text" id="historyClinicSearch" class="sa-filter-search" placeholder="Search by owner name, clinic...">
+              </div>
+              <div class="sa-clinic-list" id="historyClinicList"></div>
+            </aside>
+
+            <div class="sa-detail-stack">
+              <div class="sa-card">
+                <div class="sa-card-head">
+                  <div>
+                    <h2 class="sa-card-title">Clinic Information</h2>
+                    <p class="sa-card-sub">Verified owner and clinic registration details</p>
+                  </div>
+                  <span class="sa-badge is-approved" id="detailRegBadge">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                      <path d="M8.5 12.2L10.9 14.6L15.6 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>Registration Status: Approved</span>
+                  </span>
+                </div>
+
+                <div class="sa-info-grid">
+                  <div class="sa-info-box">
+                    <span class="sa-info-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4" stroke="#176D72" stroke-width="1.8"/>
+                        <path d="M5 20C5 16.7 8.1 14 12 14C15.9 14 19 16.7 19 20" stroke="#176D72" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                      Owner's Name
+                    </span>
+                    <strong class="sa-info-value" id="detailOwnerName">-</strong>
+                  </div>
+
+                  <div class="sa-info-box">
+                    <span class="sa-info-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M4 21H20M6 21V6C6 4.9 6.9 4 8 4H16C17.1 4 18 4.9 18 6V21M10 9H14M12 7V11" stroke="#176D72" stroke-width="1.8" stroke-linecap="round"/>
+                      </svg>
+                      Clinic Name
+                    </span>
+                    <strong class="sa-info-value" id="detailClinicName">-</strong>
+                  </div>
+
+                  <div class="sa-info-box">
+                    <span class="sa-info-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 21C12 21 19 15 19 9.5C19 5.9 15.9 3 12 3C8.1 3 5 5.9 5 9.5C5 15 12 21 12 21Z" stroke="#176D72" stroke-width="1.8"/>
+                        <circle cx="12" cy="9.5" r="2.2" stroke="#176D72" stroke-width="1.8"/>
+                      </svg>
+                      City
+                    </span>
+                    <strong class="sa-info-value" id="detailCity">-</strong>
+                  </div>
+
+                  <div class="sa-info-box">
+                    <span class="sa-info-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 21C12 21 19 15 19 9.5C19 5.9 15.9 3 12 3C8.1 3 5 5.9 5 9.5C5 15 12 21 12 21Z" stroke="#176D72" stroke-width="1.8"/>
+                        <circle cx="12" cy="9.5" r="2.2" stroke="#176D72" stroke-width="1.8"/>
+                      </svg>
+                      Area
+                    </span>
+                    <strong class="sa-info-value" id="detailArea">-</strong>
+                  </div>
+
+                  <div class="sa-info-box sa-info-box-wide">
+                    <span class="sa-info-label">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M6.62 10.79A15.05 15.05 0 0 0 13.21 17.38L15.41 15.18C15.69 14.9 16.09 14.81 16.45 14.93C17.57 15.3 18.78 15.5 20.02 15.5C20.57 15.5 21.02 15.95 21.02 16.5V20C21.02 20.55 20.57 21 20.02 21C10.63 21 3.02 13.39 3.02 4C3.02 3.45 3.47 3 4.02 3H7.52C8.07 3 8.52 3.45 8.52 4C8.52 5.25 8.72 6.45 9.09 7.57C9.2 7.92 9.12 8.31 8.84 8.59L6.62 10.79Z" stroke="#176D72" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Phone Number
+                    </span>
+                    <strong class="sa-info-value" id="detailPhone">-</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sa-card">
+                <div class="sa-card-head">
+                  <div>
+                    <h2 class="sa-card-title">Current Subscription Details</h2>
+                    <p class="sa-card-sub" id="detailSubSubtitle">Latest subscription plan and capacity</p>
+                  </div>
+                  <span class="sa-badge is-active" id="detailSubBadge">Active</span>
+                </div>
+
+                <div id="detailSubContent">
+                  <div class="sa-current-plan-banner">
+                    <div class="sa-plan-banner-left">
+                      <span class="sa-plan-banner-icon" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                          <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#FFFFFF" stroke-width="1.9"/>
+                          <path d="M3 10H21M7 15H11" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round"/>
+                        </svg>
+                      </span>
+                      <div>
+                        <span class="sa-plan-banner-label">Current Plan</span>
+                        <strong class="sa-plan-banner-name" id="detailPlanName">-</strong>
+                      </div>
+                    </div>
+                    <div class="sa-plan-banner-right">
+                      <span class="sa-plan-banner-label">Amount Paid</span>
+                      <strong class="sa-plan-banner-amount" id="detailPlanAmount">&#8377;0</strong>
+                    </div>
+                  </div>
+
+                  <div class="sa-sub-metrics-grid">
+                    <div class="sa-metric-tile">
+                      <span class="sa-metric-label">Duration</span>
+                      <strong class="sa-metric-value" id="detailDuration">-</strong>
+                    </div>
+                    <div class="sa-metric-tile">
+                      <span class="sa-metric-label">Included Doctors</span>
+                      <strong class="sa-metric-value" id="detailIncludedDocs">-</strong>
+                    </div>
+                    <div class="sa-metric-tile">
+                      <span class="sa-metric-label">Additional Doctors</span>
+                      <strong class="sa-metric-value" id="detailExtraDocs">-</strong>
+                    </div>
+                    <div class="sa-metric-tile is-highlight">
+                      <span class="sa-metric-label">Total Capacity</span>
+                      <strong class="sa-metric-value" id="detailTotalCap">-</strong>
+                    </div>
+                    <div class="sa-metric-tile">
+                      <span class="sa-metric-label">Start Date</span>
+                      <strong class="sa-metric-value" id="detailStartDate">-</strong>
+                    </div>
+                    <div class="sa-metric-tile">
+                      <span class="sa-metric-label">Next Renewal</span>
+                      <strong class="sa-metric-value" id="detailNextRenewal">-</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sa-empty-box" id="detailSubEmpty" hidden>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#7E8A8A" stroke-width="1.8"/>
+                    <path d="M3 10H21" stroke="#7E8A8A" stroke-width="1.8"/>
+                  </svg>
+                  <p>No active or historical subscription plan has been purchased for this clinic yet.</p>
+                </div>
+              </div>
+
+              <div class="sa-card">
+                <div class="sa-history-head">
+                  <div>
+                    <h2 class="sa-card-title">Subscription History</h2>
+                    <p class="sa-card-sub" id="historyTableSub">All historical subscription transactions for the selected clinic.</p>
+                  </div>
+                  <div class="sa-history-controls">
+                    <div class="sa-pill-tabs" role="tablist" aria-label="Subscription status filter">
+                      <button type="button" class="sa-pill-tab is-active" data-history-filter="All">All</button>
+                      <button type="button" class="sa-pill-tab" data-history-filter="Active">Active</button>
+                      <button type="button" class="sa-pill-tab" data-history-filter="Inactive">Inactive</button>
+                    </div>
+                    <div class="sa-filter-search-wrap sa-history-plan-search">
+                      <svg class="sa-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" stroke="#7E8A8A" stroke-width="1.9"/>
+                        <path d="M20 20L16.4 16.4" stroke="#7E8A8A" stroke-width="1.9" stroke-linecap="round"/>
+                      </svg>
+                      <input type="text" id="historyPlanSearch" class="sa-filter-search" placeholder="Search plan...">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="sa-table-wrap">
+                  <table class="sa-table">
+                    <thead>
+                      <tr>
+                        <th>PLANS</th>
+                        <th>NUMBER OF DOCTORS</th>
+                        <th>AMOUNT</th>
+                        <th>DATE AND TIME</th>
+                        <th>STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody id="historyTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="sa-modal-overlay" id="saActionModal" hidden>
+    <div class="sa-modal" role="dialog" aria-modal="true" aria-labelledby="saModalTitle">
+      <div class="sa-modal-head">
+        <h3 class="sa-modal-title" id="saModalTitle">Confirm Action</h3>
+        <button type="button" class="sa-modal-close" id="saModalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="sa-modal-desc" id="saModalDesc"></p>
+      <div class="sa-modal-reason-wrap" id="saModalReasonWrap" hidden>
+        <label class="sa-modal-label" for="saModalReason">Reason (optional)</label>
+        <textarea id="saModalReason" class="sa-modal-textarea" rows="3" placeholder="Add a short note for this decision..."></textarea>
+      </div>
+      <div class="sa-modal-actions">
+        <button type="button" class="sa-outline-btn" id="saModalCancelBtn">Cancel</button>
+        <button type="button" class="sa-primary-btn" id="saModalConfirmBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sa-toast" id="saToast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="./src/scripts/app.js"></script>
+</body>
+</html>
