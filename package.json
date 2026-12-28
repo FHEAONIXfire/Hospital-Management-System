@@ -1,0 +1,12 @@
+{
+  "name": "clinicx-login-page",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite frontend --port 5173"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
