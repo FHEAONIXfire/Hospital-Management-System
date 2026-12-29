@@ -7,7 +7,7 @@ import { initDashboard, renderDashboard } from "../pages/Dashboard.js";
 import { initPendingRequests, renderPendingRequests } from "../pages/PendingClinicRequests.js";
 import { initExistingClinics, renderExistingClinics } from "../pages/ExistingClinics.js";
 import { initSubscriptionHistory, renderSubscriptionHistory } from "../pages/SubscriptionHistory.js";
-
+import { initClinicAdmin } from "../pages/clinic-admin/ClinicAdmin.js";
 const loginLayout = document.getElementById("loginLayout");
 const registrationLayout = document.getElementById("registrationLayout");
 const superAdminLayout = document.getElementById("superAdminLayout");
@@ -202,9 +202,15 @@ const loginPage = initLoginPage({
     superAdminLayout.hidden = true;
     registrationLayout.hidden = false;
   },
-  onSuperAdminLogin: openSuperAdminDashboard
-});
+  onSuperAdminLogin: openSuperAdminDashboard,
+  onClinicAdminLogin: () => {
+    loginLayout.hidden = true;
+    registrationLayout.hidden = true;
+    superAdminLayout.hidden = true;
 
+    initClinicAdmin();
+  }
+});
 const clinicReg = initClinicRegistration({
   onReturnToLogin: returnToLogin
 });

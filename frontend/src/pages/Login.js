@@ -1,4 +1,4 @@
-export function initLoginPage({ onOpenRegistration, onSuperAdminLogin }) {
+export function initLoginPage({ onOpenRegistration, onSuperAdminLogin, onClinicAdminLogin }) {
   const adminTypeSelect = document.getElementById("adminType");
   const registerSection = document.getElementById("registerSection");
   const registerLink = document.getElementById("registerLink");
@@ -158,14 +158,19 @@ export function initLoginPage({ onOpenRegistration, onSuperAdminLogin }) {
     }
 
     if (adminTypeSelect.value === "Super Admin") {
-      onSuperAdminLogin();
-      return;
-    }
+  onSuperAdminLogin();
+  return;
+}
 
-    showOtpMessage(
-      `Demo verification submitted for ${adminTypeSelect.value}. No backend authentication is connected.`,
-      true
-    );
+if (adminTypeSelect.value === "Clinic Admin") {
+  onClinicAdminLogin();
+  return;
+}
+
+showOtpMessage(
+  `Demo verification submitted for ${adminTypeSelect.value}. No backend authentication is connected.`,
+  true
+);
   });
 
   resendOtpBtn.addEventListener("click", () => {
