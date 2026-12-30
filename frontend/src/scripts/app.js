@@ -36,6 +36,10 @@ const saModalReason = document.getElementById("saModalReason");
 const saModalCloseBtn = document.getElementById("saModalCloseBtn");
 const saModalCancelBtn = document.getElementById("saModalCancelBtn");
 const saModalConfirmBtn = document.getElementById("saModalConfirmBtn");
+const saApplicationDetailsModal = document.getElementById("saApplicationDetailsModal");
+const saApplicationDetailsCloseBtn = document.getElementById("saApplicationDetailsCloseBtn");
+const saApplicationDocuments = document.getElementById("saApplicationDocuments");
+const saApplicationDocumentsEmpty = document.getElementById("saApplicationDocumentsEmpty");
 const saToast = document.getElementById("saToast");
 
 const pendingSearchInput = document.getElementById("pendingSearchInput");
@@ -59,10 +63,12 @@ const saState = {
   historyPlanSearch: "",
   openMenuId: null,
   modalTargetId: null,
-  modalAction: null
+  modalAction: null,
+  applicationDetailsId: null
 };
 
 let toastTimer = null;
+let applicationDetailsReturnFocus = null;
 
 function showToast(message) {
   saToast.textContent = message;
@@ -81,6 +87,7 @@ function openActionModal(clinicId, action) {
     return;
   }
 
+  closeApplicationDetails();
   saState.modalTargetId = clinicId;
   saState.modalAction = action;
   saModalReason.value = "";
@@ -103,6 +110,93 @@ function openActionModal(clinicId, action) {
   }
 
   saActionModal.hidden = false;
+}
+
+function getApplicationField(clinic, ...keys) {
+  for (const key of keys) {
+    const value = clinic[key];
+    if (typeof value === "string" && value.trim()) {
+      return value;
+    }
+    if (typeof value === "number") {
+      return String(value);
+    }
+    if (value instanceof Date && !Number.isNaN(value.getTime())) {
+      return value.toLocaleDateString();
+    }
+    if ((key === "id" || key === "_id") && value && typeof value.toString === "function") {
+      return value.toString();
+    }
+  }
+  return "Not provided";
+}
+
+function renderApplicationDocuments(clinic) {
+  const documents = Array.isArray(clinic.registrationDocuments) && clinic.registrationDocuments.length
+    ? clinic.registrationDocuments
+    : Array.isArray(clinic.documents)
+      ? clinic.documents
+      : [];
+
+  saApplicationDocuments.replaceChildren();
+  saApplicationDocumentsEmpty.hidden = documents.length > 0;
+  saApplicationDocuments.hidden = documents.length === 0;
+
+  documents.forEach((documentRecord) => {
+    const item = document.createElement("li");
+    const name = typeof documentRecord === "string"
+      ? documentRecord
+      : documentRecord?.name || documentRecord?.originalName || documentRecord?.fileName || documentRecord?.filename;
+    item.textContent = typeof name === "string" && name.trim() ? name : "Not provided";
+    saApplicationDocuments.appendChild(item);
+  });
+}
+
+function openApplicationDetails(clinicId, trigger) {
+  const clinic = saState.clinics.find((item) => item.id === clinicId);
+  if (!clinic) {
+    return;
+  }
+
+  saState.applicationDetailsId = clinicId;
+  applicationDetailsReturnFocus = trigger;
+  document.getElementById("saApplicationId").textContent = getApplicationField(clinic, "id", "_id");
+  document.getElementById("saApplicationClinicName").textContent = getApplicationField(clinic, "clinicName");
+  document.getElementById("saApplicationCity").textContent = getApplicationField(clinic, "city");
+  document.getElementById("saApplicationArea").textContent = getApplicationField(clinic, "area");
+  document.getElementById("saApplicationAddress").textContent = getApplicationField(clinic, "address", "streetAddress");
+  document.getElementById("saApplicationOwnerName").textContent = getApplicationField(clinic, "ownerName");
+  document.getElementById("saApplicationOwnerMobile").textContent = getApplicationField(clinic, "phone", "mobileNumber", "ownerMobile");
+  document.getElementById("saApplicationOwnerEmail").textContent = getApplicationField(clinic, "ownerEmail", "email");
+  document.getElementById("saApplicationSubmittedAt").textContent = getApplicationField(clinic, "submittedAt", "submissionDate");
+  document.getElementById("saApplicationRegistrationNumber").textContent = getApplicationField(clinic, "registrationNumber");
+
+  const status = getApplicationField(clinic, "registrationStatus");
+  const statusBadge = document.getElementById("saApplicationRegistrationStatus");
+  const statusClasses = {
+    Pending: "is-pending",
+    Hold: "is-hold",
+    Declined: "is-declined",
+    Approved: "is-approved"
+  };
+  statusBadge.className = `sa-badge ${statusClasses[status] || "is-inactive"}`;
+  statusBadge.textContent = status;
+  renderApplicationDocuments(clinic);
+
+  saApplicationDetailsModal.hidden = false;
+  saApplicationDetailsCloseBtn.focus();
+}
+
+function closeApplicationDetails() {
+  if (saApplicationDetailsModal.hidden) {
+    return;
+  }
+  saApplicationDetailsModal.hidden = true;
+  saState.applicationDetailsId = null;
+  if (applicationDetailsReturnFocus?.isConnected) {
+    applicationDetailsReturnFocus.focus();
+  }
+  applicationDetailsReturnFocus = null;
 }
 
 function closeActionModal() {
@@ -164,7 +258,7 @@ const topbar = initTopbar({
 
 function renderAllSaViews() {
   renderDashboard(saState);
-  renderPendingRequests(saState, openActionModal);
+  renderPendingRequests(saState, openActionModal, openApplicationDetails);
   renderExistingClinics(saState, openApprovedClinic);
   renderSubscriptionHistory(saState);
   topbar.renderNotifications();
@@ -269,8 +363,15 @@ function logoutSuperAdmin() {
   returnToLogin();
 }
 
-initDashboard({ onSwitchSection: switchSaSection });
-initPendingRequests({ saState, onOpenActionModal: openActionModal });
+initDashboard({
+  onSwitchSection: switchSaSection,
+  onOpenDetails: openApplicationDetails
+});
+initPendingRequests({
+  saState,
+  onOpenActionModal: openActionModal,
+  onOpenDetails: openApplicationDetails
+});
 initExistingClinics({
   saState,
   onOpenClinic: openApprovedClinic,
@@ -314,6 +415,25 @@ saActionModal.addEventListener("click", (event) => {
   if (event.target === saActionModal) {
     closeActionModal();
   }
+});
+
+saApplicationDetailsCloseBtn.addEventListener("click", closeApplicationDetails);
+saApplicationDetailsModal.addEventListener("click", (event) => {
+  if (event.target === saApplicationDetailsModal) {
+    closeApplicationDetails();
+  }
+});
+saApplicationDetailsModal.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeApplicationDetails();
+  }
+});
+saApplicationDetailsModal.querySelectorAll("[data-application-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (saState.applicationDetailsId) {
+      openActionModal(saState.applicationDetailsId, button.dataset.applicationAction);
+    }
+  });
 });
 
 renderAllSaViews();

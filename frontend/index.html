@@ -917,7 +917,7 @@
           <div class="sa-kpi-grid sa-kpi-grid-3">
             <article class="sa-kpi-card is-tint">
               <div class="sa-kpi-head">
-                <span class="sa-kpi-label">Total Registered Clinics</span>
+                <span class="sa-kpi-label">Total Clinic Records</span>
                 <span class="sa-kpi-icon is-teal" aria-hidden="true">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path d="M4 21H20M6 21V6C6 4.9 6.9 4 8 4H16C17.1 4 18 4.9 18 6V21M10 9H14M12 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -940,6 +940,20 @@
               </div>
               <strong class="sa-kpi-value" id="dashPendingCount">0</strong>
               <p class="sa-kpi-note">Awaiting Super Admin review</p>
+            </article>
+
+            <article class="sa-kpi-card">
+              <div class="sa-kpi-head">
+                <span class="sa-kpi-label">On Hold Applications</span>
+                <span class="sa-kpi-icon is-amber" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M10 8V16M14 8V16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </div>
+              <strong class="sa-kpi-value" id="dashHoldCount">0</strong>
+              <p class="sa-kpi-note">Awaiting verification or documents</p>
             </article>
 
             <article class="sa-kpi-card">
@@ -994,7 +1008,7 @@
                 </span>
               </div>
               <strong class="sa-kpi-value" id="dashDeclinedCount">0</strong>
-              <p class="sa-kpi-note" id="dashHoldNote">0 requests currently on hold</p>
+              <p class="sa-kpi-note">Applications declined</p>
             </article>
           </div>
 
@@ -1449,6 +1463,61 @@
           </div>
         </section>
       </main>
+    </div>
+  </div>
+
+  <div class="sa-modal-overlay" id="saApplicationDetailsModal" hidden>
+    <div class="sa-modal sa-application-modal" role="dialog" aria-modal="true" aria-labelledby="saApplicationDetailsTitle">
+      <div class="sa-modal-head">
+        <div>
+          <h3 class="sa-modal-title" id="saApplicationDetailsTitle">Clinic Application Details</h3>
+          <p class="sa-application-subtitle">Review the information submitted with this clinic application.</p>
+        </div>
+        <button type="button" class="sa-modal-close" id="saApplicationDetailsCloseBtn" aria-label="Close application details">&times;</button>
+      </div>
+
+      <div class="sa-application-sections">
+        <section class="sa-application-section" aria-labelledby="saApplicationClinicSectionTitle">
+          <h4 id="saApplicationClinicSectionTitle">Clinic Information</h4>
+          <div class="sa-info-grid">
+            <div class="sa-info-box"><span class="sa-info-label">Clinic name</span><span class="sa-info-value" id="saApplicationClinicName"></span></div>
+            <div class="sa-info-box"><span class="sa-info-label">City</span><span class="sa-info-value" id="saApplicationCity"></span></div>
+            <div class="sa-info-box"><span class="sa-info-label">Area</span><span class="sa-info-value" id="saApplicationArea"></span></div>
+            <div class="sa-info-box sa-info-box-wide"><span class="sa-info-label">Street address</span><span class="sa-info-value" id="saApplicationAddress"></span></div>
+          </div>
+        </section>
+
+        <section class="sa-application-section" aria-labelledby="saApplicationOwnerSectionTitle">
+          <h4 id="saApplicationOwnerSectionTitle">Owner Information</h4>
+          <div class="sa-info-grid">
+            <div class="sa-info-box"><span class="sa-info-label">Owner name</span><span class="sa-info-value" id="saApplicationOwnerName"></span></div>
+            <div class="sa-info-box"><span class="sa-info-label">Mobile number</span><span class="sa-info-value" id="saApplicationOwnerMobile"></span></div>
+            <div class="sa-info-box"><span class="sa-info-label">Email</span><span class="sa-info-value" id="saApplicationOwnerEmail"></span></div>
+          </div>
+        </section>
+
+        <section class="sa-application-section" aria-labelledby="saApplicationRegistrationSectionTitle">
+          <h4 id="saApplicationRegistrationSectionTitle">Registration Information</h4>
+          <div class="sa-info-grid">
+            <div class="sa-info-box"><span class="sa-info-label">Application ID</span><span class="sa-info-value" id="saApplicationId"></span></div>
+            <div class="sa-info-box"><span class="sa-info-label">Submission date</span><span class="sa-info-value" id="saApplicationSubmittedAt"></span></div>
+            <div class="sa-info-box"><span class="sa-info-label">Registration status</span><span id="saApplicationRegistrationStatus" class="sa-badge"></span></div>
+            <div class="sa-info-box"><span class="sa-info-label">Registration number</span><span class="sa-info-value" id="saApplicationRegistrationNumber"></span></div>
+          </div>
+        </section>
+
+        <section class="sa-application-section" aria-labelledby="saApplicationDocumentsSectionTitle">
+          <h4 id="saApplicationDocumentsSectionTitle">Submitted Documents</h4>
+          <p class="sa-application-documents-empty" id="saApplicationDocumentsEmpty">No documents submitted</p>
+          <ul class="sa-application-documents" id="saApplicationDocuments" hidden></ul>
+        </section>
+      </div>
+
+      <div class="sa-application-actions">
+        <button type="button" class="sa-primary-btn sa-application-decision is-approve" data-application-action="Approve">Approve</button>
+        <button type="button" class="sa-outline-btn sa-application-decision is-hold" data-application-action="Hold">Hold</button>
+        <button type="button" class="sa-outline-btn sa-application-decision is-decline" data-application-action="Decline">Decline</button>
+      </div>
     </div>
   </div>
 

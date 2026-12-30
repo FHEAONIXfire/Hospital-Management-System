@@ -6,7 +6,7 @@ import { renderPagination } from "../components/Pagination.js";
 import { renderActionDropdown } from "../components/ActionDropdown.js";
 import { bindSearchBar } from "../components/SearchBar.js";
 
-export function renderPendingRequests(saState, onOpenActionModal) {
+export function renderPendingRequests(saState, onOpenActionModal, onOpenDetails) {
   const pendingTabs = Array.from(document.querySelectorAll("[data-pending-tab]"));
   const pendingTableBody = document.getElementById("pendingTableBody");
   const pendingPageInfo = document.getElementById("pendingPageInfo");
@@ -53,11 +53,16 @@ export function renderPendingRequests(saState, onOpenActionModal) {
     const rowsHtml = pageItems.map((c) => `
       <tr>
         <td class="sa-cell-strong">${escapeHtml(c.ownerName)}</td>
-        <td class="sa-cell-strong">${escapeHtml(c.clinicName)}</td>
+        <td><button type="button" class="sa-clinic-link" data-open-details="${escapeHtml(c.id)}" aria-label="View details for ${escapeHtml(c.clinicName)}">${escapeHtml(c.clinicName)}</button></td>
         <td>${escapeHtml(c.city)}</td>
         <td><span class="sa-area-cell">${getPinIconHtml()}${escapeHtml(c.area)}</span></td>
         <td>${getStatusBadgeHtml(c.registrationStatus)}</td>
-        <td class="sa-col-right">${renderActionDropdown(c, saState.openMenuId === c.id)}</td>
+        <td class="sa-col-right">
+          <div class="sa-request-actions">
+            <button type="button" class="sa-link-btn" data-open-details="${escapeHtml(c.id)}">View Details</button>
+            ${renderActionDropdown(c, saState.openMenuId === c.id)}
+          </div>
+        </td>
       </tr>
     `).join("");
 
@@ -69,7 +74,15 @@ export function renderPendingRequests(saState, onOpenActionModal) {
         event.stopPropagation();
         const id = btn.dataset.menuToggle;
         saState.openMenuId = saState.openMenuId === id ? null : id;
-        renderPendingRequests(saState, onOpenActionModal);
+        renderPendingRequests(saState, onOpenActionModal, onOpenDetails);
+      });
+    });
+
+    pendingTableBody.querySelectorAll("[data-open-details]").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        saState.openMenuId = null;
+        onOpenDetails(btn.dataset.openDetails, btn);
       });
     });
 
@@ -85,11 +98,11 @@ export function renderPendingRequests(saState, onOpenActionModal) {
   renderPagination(pendingPagination, saState.pendingPage, totalPages, (page) => {
     saState.pendingPage = page;
     saState.openMenuId = null;
-    renderPendingRequests(saState, onOpenActionModal);
+    renderPendingRequests(saState, onOpenActionModal, onOpenDetails);
   });
 }
 
-export function initPendingRequests({ saState, onOpenActionModal }) {
+export function initPendingRequests({ saState, onOpenActionModal, onOpenDetails }) {
   const pendingTabs = Array.from(document.querySelectorAll("[data-pending-tab]"));
 
   pendingTabs.forEach((tab) => {
@@ -97,20 +110,20 @@ export function initPendingRequests({ saState, onOpenActionModal }) {
       saState.pendingTab = tab.dataset.pendingTab;
       saState.pendingPage = 1;
       saState.openMenuId = null;
-      renderPendingRequests(saState, onOpenActionModal);
+      renderPendingRequests(saState, onOpenActionModal, onOpenDetails);
     });
   });
 
   bindSearchBar("pendingSearchInput", (value) => {
     saState.pendingSearch = value;
     saState.pendingPage = 1;
-    renderPendingRequests(saState, onOpenActionModal);
+    renderPendingRequests(saState, onOpenActionModal, onOpenDetails);
   });
 
   document.addEventListener("click", (event) => {
     if (!event.target.closest(".sa-action-wrap") && saState.openMenuId !== null) {
       saState.openMenuId = null;
-      renderPendingRequests(saState, onOpenActionModal);
+      renderPendingRequests(saState, onOpenActionModal, onOpenDetails);
     }
   });
 }

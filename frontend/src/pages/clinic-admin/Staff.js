@@ -1,5 +1,8 @@
 
-export function initStaffPage(container) {
+export function initStaffPage(
+  container,
+  { onDataChange = () => {}, getBranches = () => [] } = {}
+) {
   let staff = [
     {
       id: 1,
@@ -37,6 +40,8 @@ export function initStaffPage(container) {
   ];
 
   let editingId = null;
+  let selectedDetailsId = null;
+  let detailCertificateUrl = null;
 
   container.innerHTML = `
     <div class="ca-page">
@@ -92,13 +97,11 @@ export function initStaffPage(container) {
           <table class="ca-table">
             <thead>
               <tr>
-                <th>STAFF MEMBER</th>
-                <th>ROLE</th>
-                <th>DEPARTMENT</th>
-                <th>BRANCH</th>
-                <th>CONTACT</th>
-                <th>STATUS</th>
-                <th>ACTIONS</th>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>View Info</th>
+                <th>Assign Branch</th>
+                <th>Update Status</th>
               </tr>
             </thead>
             <tbody id="caStaffTableBody"></tbody>
@@ -160,8 +163,7 @@ export function initStaffPage(container) {
 
             <label>
               Branch Name *
-              <input name="branch" required
-                placeholder="Enter branch name">
+              <select name="branch" required></select>
             </label>
 
             <label>
@@ -197,16 +199,55 @@ export function initStaffPage(container) {
     </div>
 
     <!-- Staff Details -->
-    <div class="ca-detail-overlay" id="caStaffDetailOverlay" hidden>
-      <aside class="ca-detail-panel">
-        <button type="button" class="ca-modal-close"
-          id="caCloseStaffDetail">×</button>
+    <div class="ca-modal-overlay" id="caStaffDetailOverlay" hidden>
+      <div class="ca-modal ca-staff-detail-modal"
+        role="dialog" aria-modal="true" aria-labelledby="caStaffDetailTitle">
+        <div class="ca-modal-header">
+          <div>
+            <h2 id="caStaffDetailTitle">Staff Details</h2>
+            <p>Current staff information and assignment.</p>
+          </div>
+          <button type="button" class="ca-modal-close"
+            id="caCloseStaffDetail" aria-label="Close staff details">×</button>
+        </div>
         <div id="caStaffDetailContent"></div>
-      </aside>
+      </div>
     </div>
   `;
 
   const $ = (selector) => container.querySelector(selector);
+
+  function getBranchNames() {
+    return [...new Set(
+      getBranches()
+        .map(branch => String(branch.name ?? "").trim())
+        .filter(Boolean)
+    )];
+  }
+
+  function getBranchOptions(currentBranch = "", includePlaceholder = false) {
+    const branchNames = getBranchNames();
+    const current = String(currentBranch ?? "").trim();
+    const options = [];
+
+    if (includePlaceholder) {
+      options.push('<option value="">Select branch</option>');
+    }
+
+    if (current && !branchNames.includes(current)) {
+      options.push(
+        `<option value="${escapeHTML(current)}" selected>${escapeHTML(current)} (current assignment)</option>`
+      );
+    }
+
+    branchNames.forEach(branchName => {
+      options.push(
+        `<option value="${escapeHTML(branchName)}"${branchName === current ? " selected" : ""}>${escapeHTML(branchName)}</option>`
+      );
+    });
+
+    return options.join("");
+  }
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -233,7 +274,7 @@ export function initStaffPage(container) {
 
     const filtered = staff.filter(person => {
       const matchesSearch =
-        `${person.name} ${person.email} ${person.phone} ${person.department} ${person.branch}`
+        `${person.name} ${person.role} ${person.email} ${person.phone} ${person.department} ${person.branch}`
           .toLowerCase().includes(search);
 
       return matchesSearch &&
@@ -246,36 +287,39 @@ export function initStaffPage(container) {
         <tr>
           <td>
             <strong>${escapeHTML(person.name)}</strong>
-            <small>${escapeHTML(person.email)}</small>
           </td>
 
           <td>${escapeHTML(person.role)}</td>
-          <td>${escapeHTML(person.department)}</td>
-          <td>${escapeHTML(person.branch)}</td>
-          <td>${escapeHTML(person.phone)}</td>
 
           <td>
-            <span class="ca-status ${person.status === "Active" ? "active" : "inactive"}">
-              ${escapeHTML(person.status)}
-            </span>
+            <button type="button" class="ca-view-info-btn"
+              data-view="${person.id}">View Info</button>
           </td>
 
           <td>
-            <div class="ca-action-group">
-              <button class="ca-action-btn"
-                data-view="${person.id}">View</button>
+            <select class="ca-branch-select" data-branch-id="${person.id}"
+              aria-label="Assign branch to ${escapeHTML(person.name)}">
+              ${getBranchOptions(person.branch)}
+            </select>
+          </td>
 
-              <button class="ca-action-btn"
-                data-edit="${person.id}">Edit</button>
-
-              <button class="ca-action-btn delete"
-                data-delete="${person.id}">Delete</button>
-            </div>
+          <td>
+            <button type="button"
+              class="ca-status-toggle ${person.status === "Active" ? "is-active" : "is-inactive"}"
+              role="switch"
+              aria-checked="${person.status === "Active"}"
+              aria-label="Update status for ${escapeHTML(person.name)}"
+              data-status-id="${person.id}">
+              <span class="ca-status-toggle-track" aria-hidden="true">
+                <span></span>
+              </span>
+              <span>${escapeHTML(person.status)}</span>
+            </button>
           </td>
         </tr>
       `).join("")
       : `<tr>
-          <td colspan="7" class="ca-empty-state">
+          <td colspan="5" class="ca-empty-state">
             No staff members found.
           </td>
         </tr>`;
@@ -292,6 +336,8 @@ export function initStaffPage(container) {
 
     const form = $("#caStaffForm");
     form.reset();
+    form.elements.branch.innerHTML =
+      getBranchOptions(person?.branch || "", true);
 
     if (person) {
       Object.keys(person).forEach(key => {
@@ -316,45 +362,89 @@ export function initStaffPage(container) {
     editingId = null;
   }
 
+  function closeDetails() {
+    $("#caStaffDetailOverlay").hidden = true;
+    selectedDetailsId = null;
+
+    if (detailCertificateUrl) {
+      URL.revokeObjectURL(detailCertificateUrl);
+      detailCertificateUrl = null;
+    }
+  }
+
   function showDetails(person) {
-    const certificateHTML = person.certificate
-      ? `<p><strong>Certificate:</strong>
-           ${escapeHTML(person.certificate.name)}</p>`
-      : `<p><strong>Certificate:</strong> Not uploaded</p>`;
+    closeDetails();
+    selectedDetailsId = person.id;
+
+    let certificateHTML = "<strong>No certificate uploaded</strong>";
+    if (
+      person.certificate &&
+      typeof Blob !== "undefined" &&
+      person.certificate instanceof Blob &&
+      typeof URL.createObjectURL === "function"
+    ) {
+      detailCertificateUrl = URL.createObjectURL(person.certificate);
+      certificateHTML = `
+        <strong>${escapeHTML(person.certificate.name || "Certificate")}</strong>
+        <a href="${detailCertificateUrl}" target="_blank" rel="noopener noreferrer">
+          View certificate
+        </a>
+      `;
+    }
+
+    const detailValue = value =>
+      escapeHTML(value || "Not provided");
 
     $("#caStaffDetailContent").innerHTML = `
-      <div class="ca-detail-avatar">
-        ${escapeHTML(person.name.charAt(0).toUpperCase())}
+      <div class="ca-staff-detail-summary">
+        <div class="ca-staff-detail-avatar">
+          ${escapeHTML(person.name.charAt(0).toUpperCase())}
+        </div>
+        <div class="ca-staff-detail-identity">
+          <h3>${escapeHTML(person.name)}</h3>
+          <p>${detailValue(person.role)}</p>
+        </div>
+        <span class="ca-status ${person.status === "Active" ? "active" : "inactive"}">
+          ${escapeHTML(person.status)}
+        </span>
       </div>
 
-      <h2>${escapeHTML(person.name)}</h2>
-      <p>${escapeHTML(person.role)}</p>
+      <div class="ca-staff-detail-grid">
+        <div class="ca-staff-detail-item">
+          <span>Specialization</span>
+          <strong>${detailValue(person.specialization || person.department)}</strong>
+        </div>
+        <div class="ca-staff-detail-item">
+          <span>Phone number</span>
+          <strong>${detailValue(person.phone)}</strong>
+        </div>
+        <div class="ca-staff-detail-item">
+          <span>Email</span>
+          <strong>${detailValue(person.email)}</strong>
+        </div>
+        <div class="ca-staff-detail-item">
+          <span>Qualification</span>
+          <strong>${detailValue(person.qualification)}</strong>
+        </div>
+        <div class="ca-staff-detail-item">
+          <span>Assigned branch</span>
+          <strong>${detailValue(person.branch)}</strong>
+        </div>
+        <div class="ca-staff-detail-item">
+          <span>Employment status</span>
+          <strong>${detailValue(person.status)}</strong>
+        </div>
+        <div class="ca-staff-detail-item ca-staff-detail-wide">
+          <span>Certificate</span>
+          ${certificateHTML}
+        </div>
+      </div>
 
-      <span class="ca-status ${person.status === "Active" ? "active" : "inactive"}">
-        ${escapeHTML(person.status)}
-      </span>
-
-      <div class="ca-detail-information">
-        <h3>Personal Information</h3>
-
-        <p><strong>Email:</strong>
-          ${escapeHTML(person.email)}</p>
-
-        <p><strong>Phone:</strong>
-          ${escapeHTML(person.phone)}</p>
-
-        <h3>Work Information</h3>
-
-        <p><strong>Department:</strong>
-          ${escapeHTML(person.department)}</p>
-
-        <p><strong>Branch:</strong>
-          ${escapeHTML(person.branch)}</p>
-
-        <p><strong>Role:</strong>
-          ${escapeHTML(person.role)}</p>
-
-        ${certificateHTML}
+      <div class="ca-modal-actions ca-staff-detail-actions">
+        <button type="button" class="ca-secondary-btn"
+          data-detail-action="edit">Edit Staff</button>
+        <button type="button" class="ca-detail-delete-btn"
+          data-detail-action="delete">Delete Staff</button>
       </div>
     `;
 
@@ -366,8 +456,9 @@ export function initStaffPage(container) {
   $("#caCloseStaffModal").addEventListener("click", closeModal);
   $("#caCancelStaff").addEventListener("click", closeModal);
 
-  $("#caCloseStaffDetail").addEventListener("click", () => {
-    $("#caStaffDetailOverlay").hidden = true;
+  $("#caCloseStaffDetail").addEventListener("click", closeDetails);
+  $("#caStaffDetailOverlay").addEventListener("click", event => {
+    if (event.target === $("#caStaffDetailOverlay")) closeDetails();
   });
 
   $("#caStaffSearch").addEventListener("input", renderStaff);
@@ -377,6 +468,7 @@ export function initStaffPage(container) {
   $("#caStaffForm").addEventListener("submit", event => {
     event.preventDefault();
 
+    const action = editingId === null ? "Added" : "Updated";
     const formData = new FormData(event.currentTarget);
 
     const existingPerson = editingId
@@ -427,38 +519,89 @@ export function initStaffPage(container) {
 
     closeModal();
     renderStaff();
+    onDataChange({
+      action,
+      entity: "staff member",
+      name: person.name
+    });
+  });
+
+  $("#caStaffTableBody").addEventListener("change", event => {
+    const select = event.target.closest("select[data-branch-id]");
+    if (!select) return;
+
+    const person = staff.find(item => item.id === Number(select.dataset.branchId));
+    if (!person || select.value === person.branch) return;
+
+    person.branch = select.value;
+    renderStaff();
+    onDataChange({
+      action: "Assigned branch to",
+      entity: "staff member",
+      name: `${person.name} (${person.branch})`
+    });
   });
 
   $("#caStaffTableBody").addEventListener("click", event => {
-    const button = event.target.closest("button");
+    const statusButton = event.target.closest("button[data-status-id]");
+    if (statusButton) {
+      const person = staff.find(
+        item => item.id === Number(statusButton.dataset.statusId)
+      );
+      if (!person) return;
 
-    if (!button) return;
-
-    const viewId = button.dataset.view;
-    const editId = button.dataset.edit;
-    const deleteId = button.dataset.delete;
-
-    if (viewId) {
-      const person = staff.find(item => item.id === Number(viewId));
-      if (person) showDetails(person);
+      person.status = person.status === "Active" ? "Inactive" : "Active";
+      renderStaff();
+      onDataChange({
+        action: "Updated status for",
+        entity: "staff member",
+        name: `${person.name} to ${person.status}`
+      });
+      return;
     }
 
-    if (editId) {
-      const person = staff.find(item => item.id === Number(editId));
-      if (person) openModal(person);
+    const viewButton = event.target.closest("button[data-view]");
+    if (!viewButton) return;
+
+    const person = staff.find(item => item.id === Number(viewButton.dataset.view));
+    if (person) showDetails(person);
+  });
+
+  $("#caStaffDetailContent").addEventListener("click", event => {
+    const button = event.target.closest("[data-detail-action]");
+    if (!button || selectedDetailsId === null) return;
+
+    const person = staff.find(item => item.id === selectedDetailsId);
+    if (!person) return;
+
+    if (button.dataset.detailAction === "edit") {
+      closeDetails();
+      openModal(person);
+      return;
     }
 
-    if (deleteId) {
+    if (button.dataset.detailAction === "delete") {
       const confirmed = window.confirm(
         "Are you sure you want to delete this staff member?"
       );
+      if (!confirmed) return;
 
-      if (confirmed) {
-        staff = staff.filter(item => item.id !== Number(deleteId));
-        renderStaff();
-      }
+      staff = staff.filter(item => item.id !== person.id);
+      closeDetails();
+      renderStaff();
+      onDataChange({
+        action: "Deleted",
+        entity: "staff member",
+        name: person.name
+      });
     }
   });
 
   renderStaff();
+
+  return {
+    getStaff: () => staff.map(person => ({ ...person })),
+    openAddStaff: () => openModal(),
+    refresh: renderStaff
+  };
 }

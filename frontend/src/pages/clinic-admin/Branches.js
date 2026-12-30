@@ -1,5 +1,5 @@
 
-export function initBranchesPage(container) {
+export function initBranchesPage(container, { onDataChange = () => {} } = {}) {
   let branches = [
     {
       id: 1,
@@ -309,6 +309,7 @@ export function initBranchesPage(container) {
   form.addEventListener("submit", event => {
     event.preventDefault();
 
+    const action = editingId === null ? "Added" : "Updated";
     const branchData = {
       clinicName: container.querySelector("#caClinicName").value.trim(),
       name: container.querySelector("#caBranchName").value.trim(),
@@ -331,6 +332,11 @@ export function initBranchesPage(container) {
 
     closeModal();
     renderBranches(search.value);
+    onDataChange({
+      action,
+      entity: "branch",
+      name: branchData.name
+    });
   });
 
   tableBody.addEventListener("click", event => {
@@ -351,9 +357,18 @@ export function initBranchesPage(container) {
       if (confirm(`Delete ${branch.name}?`)) {
         branches = branches.filter(item => item.id !== id);
         renderBranches(search.value);
+        onDataChange({
+          action: "Deleted",
+          entity: "branch",
+          name: branch.name
+        });
       }
     }
   });
 
   renderBranches();
+
+  return {
+    getBranches: () => branches.map(branch => ({ ...branch }))
+  };
 }
