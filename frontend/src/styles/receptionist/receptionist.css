@@ -1,0 +1,763 @@
+.rx-layout {
+  display: flex;
+  min-height: 100vh;
+  min-width: 0;
+  width: 100%;
+  background: #f6f8f7;
+  color: #202a2a;
+}
+
+.rx-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 250px;
+  padding: 25px 17px 20px;
+  background: #fff;
+  border-right: 1px solid #e7edeb;
+}
+
+.rx-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 26px;
+  border-bottom: 1px solid #edf1f0;
+}
+
+.rx-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #176d72;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rx-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rx-brand-name {
+  color: #176d72;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.rx-brand-subtitle {
+  color: #849197;
+  font-size: 11px;
+}
+
+.rx-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 28px;
+}
+
+.rx-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #69777e;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.rx-nav-item svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.rx-nav-item:hover,
+.rx-nav-item.is-active {
+  background: #eaf5f3;
+  color: #176d72;
+}
+
+.rx-sidebar-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 10px;
+  border: 1px solid #e7edeb;
+  border-radius: 9px;
+  color: #69777e;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rx-sidebar-note-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: #eaf5f3;
+  color: #176d72;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.rx-main {
+  width: calc(100% - 250px);
+  min-width: 0;
+  min-height: 100vh;
+  margin-left: 250px;
+}
+
+.rx-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 82px;
+  padding: 15px 30px;
+  border-bottom: 1px solid #e7edeb;
+  background: #fff;
+}
+
+.rx-welcome h1 {
+  color: #263e46;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.rx-welcome {
+  min-width: 0;
+}
+
+.rx-welcome p {
+  margin-top: 4px;
+  color: #849197;
+  font-size: 12px;
+}
+
+.rx-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid #e7edeb;
+  border-radius: 8px;
+  background: #fff;
+  color: #bd5555;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.rx-logout-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.rx-logout-button:hover {
+  background: #fff5f5;
+}
+
+.rx-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 1440px;
+  padding: 30px;
+}
+
+.rx-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.rx-page-heading {
+  padding-bottom: 2px;
+}
+
+.rx-eyebrow {
+  color: #176d72;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+}
+
+.rx-page-heading h2 {
+  margin-top: 7px;
+  color: #172b35;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.rx-page-heading p {
+  margin-top: 6px;
+  color: #78858e;
+  font-size: 13px;
+}
+
+.rx-placeholder-card {
+  min-height: 180px;
+  border: 1px solid #e7edeb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(20, 50, 50, 0.035);
+}
+
+.rx-appointments-card {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #e7edeb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(20, 50, 50, 0.035);
+}
+
+.rx-appointments-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  align-items: end;
+  min-width: 0;
+  gap: 16px;
+  padding: 20px 22px;
+  border-bottom: 1px solid #edf1f0;
+}
+
+.rx-appointment-search,
+.rx-doctor-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rx-appointment-search label,
+.rx-doctor-filter label {
+  color: #52616b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rx-search-input,
+.rx-select-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dfe7e5;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #243b45;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.rx-search-input:focus,
+.rx-select-input:focus {
+  border-color: #176d72;
+  box-shadow: 0 0 0 3px rgba(23, 109, 114, 0.1);
+}
+
+.rx-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.rx-appointment-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rx-appointment-table thead {
+  background: #f7f9f8;
+}
+
+.rx-appointment-table th {
+  padding: 14px 18px;
+  color: #75828a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.rx-appointment-table td {
+  padding: 16px 18px;
+  border-top: 1px solid #edf1f0;
+  color: #56646c;
+  font-size: 13px;
+}
+
+.rx-appointment-table tbody tr:hover {
+  background: #fbfdfc;
+}
+
+.rx-patient-name {
+  color: #243b45 !important;
+  font-weight: 600;
+}
+
+.rx-token-id {
+  color: #176d72;
+  font-weight: 700;
+}
+
+.rx-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.rx-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rx-status.is-queue {
+  border-color: #f7e4a8;
+  background: #fef6dd;
+  color: #a16b08;
+}
+
+.rx-status.is-progress {
+  border-color: #c3e2e4;
+  background: #e6f4f5;
+  color: #176d72;
+}
+
+.rx-status.is-completed {
+  border-color: #bfe8cd;
+  background: #e6f6ec;
+  color: #1d7a47;
+}
+
+.rx-status.is-cancelled {
+  border-color: #f7cbd2;
+  background: #fdecef;
+  color: #be2e43;
+}
+
+.rx-cancel-button {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid #f0c9cd;
+  border-radius: 7px;
+  background: #fff;
+  color: #bd5555;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.rx-cancel-button:hover:not(:disabled) {
+  border-color: #e8aeb4;
+  background: #fff5f5;
+}
+
+.rx-cancel-button:disabled {
+  border-color: #e7edeb;
+  background: #f7f9f8;
+  color: #9aa5a8;
+  cursor: not-allowed;
+}
+
+.rx-empty-state {
+  padding: 28px 16px !important;
+  color: #6f7c7c !important;
+  text-align: center;
+}
+
+.rx-appointment-notice {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 9px 12px;
+  border: 1px solid #bfe8cd;
+  border-radius: 8px;
+  background: #e6f6ec;
+  color: #1d7a47;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rx-patient-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.rx-lookup-form,
+.rx-patient-results,
+.rx-registration-form {
+  min-width: 0;
+  border: 1px solid #e7edeb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(20, 50, 50, 0.035);
+}
+
+.rx-lookup-form,
+.rx-registration-form {
+  padding: 22px;
+}
+
+.rx-subsection-heading h3 {
+  color: #243b45;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rx-subsection-heading p {
+  margin-top: 5px;
+  color: #78858e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rx-lookup-controls,
+.rx-booking-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.rx-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.rx-form-field label {
+  color: #52616b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rx-form-field input,
+.rx-form-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #dfe7e5;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #243b45;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.rx-form-field input:focus,
+.rx-form-field select:focus {
+  border-color: #176d72;
+  box-shadow: 0 0 0 3px rgba(23, 109, 114, 0.1);
+}
+
+.rx-form-field input[readonly] {
+  background: #f7f9f8;
+  color: #69777e;
+}
+
+.rx-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid #176d72;
+  border-radius: 8px;
+  background: #176d72;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.rx-primary-button:hover {
+  border-color: #12585c;
+  background: #12585c;
+}
+
+.rx-feedback {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid #c3e2e4;
+  border-radius: 8px;
+  background: #e6f4f5;
+  color: #176d72;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.rx-feedback.is-error {
+  border-color: #f0c9cd;
+  background: #fff5f5;
+  color: #bd5555;
+}
+
+.rx-patient-results {
+  overflow: hidden;
+}
+
+.rx-results-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 22px;
+}
+
+.rx-result-count {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #eaf5f3;
+  color: #176d72;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rx-patient-table {
+  width: 100%;
+  min-width: 570px;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.rx-patient-table thead {
+  background: #f7f9f8;
+}
+
+.rx-patient-table th {
+  padding: 13px 18px;
+  color: #75828a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.rx-patient-table td {
+  padding: 14px 18px;
+  border-top: 1px solid #edf1f0;
+  color: #56646c;
+  font-size: 13px;
+}
+
+.rx-patient-table tbody tr.is-selected,
+.rx-patient-table tbody tr:hover {
+  background: #f4fafa;
+}
+
+.rx-select-patient-button {
+  min-width: 76px;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #b7d7d9;
+  border-radius: 7px;
+  background: #fff;
+  color: #176d72;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rx-select-patient-button:hover,
+.rx-select-patient-button.is-selected {
+  border-color: #176d72;
+  background: #eaf5f3;
+}
+
+.rx-booking-form {
+  margin: 20px 22px 22px;
+  padding: 18px;
+  border: 1px solid #e2ecea;
+  border-radius: 10px;
+  background: #f8fbfb;
+}
+
+.rx-booking-controls {
+  margin-top: 14px;
+}
+
+.rx-registration-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.rx-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .rx-sidebar {
+    width: 205px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .rx-main {
+    width: calc(100% - 205px);
+    margin-left: 205px;
+  }
+
+  .rx-topbar {
+    padding: 14px 18px;
+  }
+
+  .rx-content {
+    padding: 24px 18px;
+  }
+
+  .rx-appointments-toolbar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .rx-lookup-form,
+  .rx-registration-form {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .rx-sidebar {
+    width: 65px;
+    padding: 20px 8px;
+  }
+
+  .rx-brand {
+    justify-content: center;
+    padding: 0 0 20px;
+  }
+
+  .rx-brand-copy,
+  .rx-sidebar-note,
+  .rx-nav-item span {
+    display: none;
+  }
+
+  .rx-navigation {
+    margin-top: 20px;
+  }
+
+  .rx-nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .rx-nav-item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .rx-main {
+    width: calc(100% - 65px);
+    margin-left: 65px;
+  }
+
+  .rx-topbar {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .rx-welcome h1 {
+    font-size: 15px;
+  }
+
+  .rx-logout-button {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 12px;
+  }
+
+  .rx-content {
+    padding: 22px 12px;
+  }
+
+  .rx-appointments-toolbar {
+    padding: 14px;
+  }
+
+  .rx-lookup-controls,
+  .rx-booking-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .rx-lookup-controls .rx-primary-button,
+  .rx-booking-controls .rx-primary-button,
+  .rx-form-actions .rx-primary-button {
+    width: 100%;
+  }
+
+  .rx-registration-grid {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .rx-booking-form {
+    margin: 14px;
+    padding: 14px;
+  }
+
+  .rx-results-heading {
+    padding: 16px 14px;
+  }
+
+  .rx-page-heading h2 {
+    font-size: 20px;
+  }
+}

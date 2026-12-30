@@ -8,9 +8,11 @@ import { initPendingRequests, renderPendingRequests } from "../pages/PendingClin
 import { initExistingClinics, renderExistingClinics } from "../pages/ExistingClinics.js";
 import { initSubscriptionHistory, renderSubscriptionHistory } from "../pages/SubscriptionHistory.js";
 import { initClinicAdmin } from "../pages/clinic-admin/ClinicAdmin.js";
+import { initReceptionistDashboard } from "../pages/receptionist/Receptionist.js";
 const loginLayout = document.getElementById("loginLayout");
 const registrationLayout = document.getElementById("registrationLayout");
 const superAdminLayout = document.getElementById("superAdminLayout");
+const receptionistLayout = document.getElementById("receptionistLayout");
 
 const saSections = {
   dashboard: document.getElementById("saDashboardView"),
@@ -191,8 +193,23 @@ function openSuperAdminDashboard() {
 function returnToLogin() {
   registrationLayout.hidden = true;
   superAdminLayout.hidden = true;
+  receptionistLayout.hidden = true;
   loginLayout.hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openReceptionistDashboard() {
+  loginLayout.hidden = true;
+  registrationLayout.hidden = true;
+  superAdminLayout.hidden = true;
+  receptionistLayout.hidden = false;
+  initReceptionistDashboard({
+    container: receptionistLayout,
+    onLogout: () => {
+      loginPage.resetToLoginCard();
+      returnToLogin();
+    }
+  });
 }
 
 const loginPage = initLoginPage({
@@ -209,7 +226,8 @@ const loginPage = initLoginPage({
     superAdminLayout.hidden = true;
 
     initClinicAdmin();
-  }
+  },
+  onReceptionistLogin: openReceptionistDashboard
 });
 const clinicReg = initClinicRegistration({
   onReturnToLogin: returnToLogin

@@ -1,4 +1,9 @@
-export function initLoginPage({ onOpenRegistration, onSuperAdminLogin, onClinicAdminLogin }) {
+export function initLoginPage({
+  onOpenRegistration,
+  onSuperAdminLogin,
+  onClinicAdminLogin,
+  onReceptionistLogin = () => {}
+}) {
   const adminTypeSelect = document.getElementById("adminType");
   const registerSection = document.getElementById("registerSection");
   const registerLink = document.getElementById("registerLink");
@@ -164,6 +169,12 @@ export function initLoginPage({ onOpenRegistration, onSuperAdminLogin, onClinicA
 
 if (adminTypeSelect.value === "Clinic Admin") {
   onClinicAdminLogin();
+  return;
+}
+
+if (adminTypeSelect.value === "Receptionist") {
+  onReceptionistLogin();
+  showOtpMessage("Demo OTP verification successful for Receptionist.", true);
   return;
 }
 
