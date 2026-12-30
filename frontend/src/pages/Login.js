@@ -2,7 +2,8 @@ export function initLoginPage({
   onOpenRegistration,
   onSuperAdminLogin,
   onClinicAdminLogin,
-  onReceptionistLogin = () => {}
+  onReceptionistLogin = () => {},
+  onDoctorLogin = () => false
 }) {
   const adminTypeSelect = document.getElementById("adminType");
   const registerSection = document.getElementById("registerSection");
@@ -175,6 +176,17 @@ if (adminTypeSelect.value === "Clinic Admin") {
 if (adminTypeSelect.value === "Receptionist") {
   onReceptionistLogin();
   showOtpMessage("Demo OTP verification successful for Receptionist.", true);
+  return;
+}
+
+if (adminTypeSelect.value === "Doctor") {
+  const isLoggedIn = onDoctorLogin({
+    mobileNumber: mobileInput.value.replace(/\D/g, ""),
+    countryCode: countryCodeSelect.value
+  });
+  if (!isLoggedIn) {
+    showOtpMessage("No Doctor account is registered with this mobile number.", false);
+  }
   return;
 }
 

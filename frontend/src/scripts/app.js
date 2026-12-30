@@ -9,10 +9,13 @@ import { initExistingClinics, renderExistingClinics } from "../pages/ExistingCli
 import { initSubscriptionHistory, renderSubscriptionHistory } from "../pages/SubscriptionHistory.js";
 import { initClinicAdmin } from "../pages/clinic-admin/ClinicAdmin.js";
 import { initReceptionistDashboard } from "../pages/receptionist/Receptionist.js";
+import { initDoctorDashboard } from "../pages/doctor/Doctor.js";
+import { getDoctorByMobile } from "./clinic-data.js";
 const loginLayout = document.getElementById("loginLayout");
 const registrationLayout = document.getElementById("registrationLayout");
 const superAdminLayout = document.getElementById("superAdminLayout");
 const receptionistLayout = document.getElementById("receptionistLayout");
+const doctorLayout = document.getElementById("doctorLayout");
 
 const saSections = {
   dashboard: document.getElementById("saDashboardView"),
@@ -194,6 +197,7 @@ function returnToLogin() {
   registrationLayout.hidden = true;
   superAdminLayout.hidden = true;
   receptionistLayout.hidden = true;
+  doctorLayout.hidden = true;
   loginLayout.hidden = false;
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -212,6 +216,29 @@ function openReceptionistDashboard() {
   });
 }
 
+function openDoctorDashboard({ mobileNumber, countryCode }) {
+  const doctor = getDoctorByMobile(mobileNumber, countryCode);
+  if (!doctor) {
+    return false;
+  }
+
+  loginLayout.hidden = true;
+  registrationLayout.hidden = true;
+  superAdminLayout.hidden = true;
+  receptionistLayout.hidden = true;
+  doctorLayout.hidden = false;
+  initDoctorDashboard({
+    container: doctorLayout,
+    doctorId: doctor.id,
+    clinicId: doctor.clinicId,
+    onLogout: () => {
+      loginPage.resetToLoginCard();
+      returnToLogin();
+    }
+  });
+  return true;
+}
+
 const loginPage = initLoginPage({
   onOpenRegistration: () => {
     clinicReg.open();
@@ -227,7 +254,8 @@ const loginPage = initLoginPage({
 
     initClinicAdmin();
   },
-  onReceptionistLogin: openReceptionistDashboard
+  onReceptionistLogin: openReceptionistDashboard,
+  onDoctorLogin: openDoctorDashboard
 });
 const clinicReg = initClinicRegistration({
   onReturnToLogin: returnToLogin

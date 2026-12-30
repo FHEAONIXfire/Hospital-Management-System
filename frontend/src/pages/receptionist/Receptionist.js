@@ -1,5 +1,15 @@
 import { escapeHtml } from "../../components/StatusBadge.js";
 import { bindSearchBar } from "../../components/SearchBar.js";
+import {
+  addAppointment,
+  addPatient,
+  DEMO_CLINIC_ID,
+  findPatientsByMobile,
+  getAppointments,
+  getDoctorId,
+  getPatients,
+  updateAppointment
+} from "../../scripts/clinic-data.js";
 
 export function initReceptionistDashboard({ container, onLogout }) {
   container.innerHTML = `
@@ -225,25 +235,15 @@ export function initReceptionistDashboard({ container, onLogout }) {
   const newPatientForm = container.querySelector("#rxNewPatientForm");
   const newPatientMobileInput = container.querySelector("#rxNewPatientMobile");
   const newPatientDoctorSelect = container.querySelector("#rxNewPatientDoctor");
+  const patients = getPatients();
+  const appointments = getAppointments();
+
   function getLocalDateString() {
     const currentDate = new Date();
     return `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, "0")}-${String(currentDate.getDate()).padStart(2, "0")}`;
   }
 
-  const todayDate = getLocalDateString();
   const doctors = ["Dr. Ananya Rao", "Dr. Vikram Shah"];
-  const patients = [
-    { id: "patient-manu", name: "Manu", age: 34, gender: "Male", mobileNumber: "9876543210", doctorName: "Dr. Ananya Rao" },
-    { id: "patient-sandhya", name: "Sandhya", age: 29, gender: "Female", mobileNumber: "9876543210", doctorName: "Dr. Vikram Shah" },
-    { id: "patient-naveen", name: "Naveen", age: 42, gender: "Male", mobileNumber: "9876543211", doctorName: "Dr. Ananya Rao" },
-    { id: "patient-gagan", name: "Gagan", age: 37, gender: "Male", mobileNumber: "9876543212", doctorName: "Dr. Vikram Shah" }
-  ];
-  const appointments = [
-    { id: "appointment-1", patientId: "patient-manu", patientName: "Manu", tokenId: 1, doctorName: "Dr. Ananya Rao", status: "In Progress", appointmentDate: todayDate },
-    { id: "appointment-2", patientId: "patient-sandhya", patientName: "Sandhya", tokenId: 2, doctorName: "Dr. Vikram Shah", status: "In Queue", appointmentDate: todayDate },
-    { id: "appointment-3", patientId: "patient-naveen", patientName: "Naveen", tokenId: 3, doctorName: "Dr. Ananya Rao", status: "Completed", appointmentDate: todayDate },
-    { id: "appointment-4", patientId: "patient-gagan", patientName: "Gagan", tokenId: 4, doctorName: "Dr. Vikram Shah", status: "Cancelled", appointmentDate: todayDate }
-  ];
   const statusClasses = {
     "In Queue": "is-queue",
     "In Progress": "is-progress",
@@ -252,8 +252,6 @@ export function initReceptionistDashboard({ container, onLogout }) {
   };
   let selectedPatientId = null;
   let matchingPatients = [];
-  let nextPatientNumber = 1;
-  let nextAppointmentNumber = appointments.length + 1;
 
   doctors.forEach((doctorName) => {
     [doctorFilter, existingDoctorSelect, newPatientDoctorSelect].forEach((select) => {
@@ -357,7 +355,7 @@ export function initReceptionistDashboard({ container, onLogout }) {
   }
 
   function searchPatientByMobile(mobileNumber) {
-    matchingPatients = patients.filter((patient) => patient.mobileNumber === mobileNumber);
+    matchingPatients = findPatientsByMobile(mobileNumber);
     selectedPatientId = null;
 
     if (matchingPatients.length) {
@@ -379,26 +377,15 @@ export function initReceptionistDashboard({ container, onLogout }) {
   }
 
   function createAppointment(patient, doctorName) {
-    const appointmentDate = getLocalDateString();
-    const nextTokenId = appointments
-      .filter((appointment) =>
-        appointment.doctorName === doctorName && appointment.appointmentDate === appointmentDate
-      )
-      .reduce((highestToken, appointment) => Math.max(highestToken, appointment.tokenId), 0) + 1;
-
-    const appointment = {
-      id: `appointment-${nextAppointmentNumber}`,
+    return addAppointment({
       patientId: patient.id,
       patientName: patient.name,
-      tokenId: nextTokenId,
+      clinicId: patient.clinicId || DEMO_CLINIC_ID,
+      doctorId: getDoctorId(doctorName),
       doctorName,
       status: "In Queue",
-      appointmentDate
-    };
-
-    nextAppointmentNumber += 1;
-    appointments.push(appointment);
-    return appointment;
+      appointmentDate: getLocalDateString()
+    });
   }
 
   function completeAppointmentBooking(appointment, patient, isNewPatient) {
@@ -428,7 +415,7 @@ export function initReceptionistDashboard({ container, onLogout }) {
       return;
     }
 
-    appointment.status = "Cancelled";
+    updateAppointment(appointment.id, { status: "Cancelled" });
     renderAppointments();
   });
 
@@ -490,16 +477,15 @@ export function initReceptionistDashboard({ container, onLogout }) {
     }
     patientNameInput.setCustomValidity("");
 
-    const patient = {
-      id: `patient-new-${nextPatientNumber}`,
+    const patient = addPatient({
       name: patientNameInput.value.trim(),
       age: Number(container.querySelector("#rxNewPatientAge").value),
       gender: container.querySelector("#rxNewPatientGender").value,
       mobileNumber: newPatientMobileInput.value,
-      doctorName: newPatientDoctorSelect.value
-    };
-    nextPatientNumber += 1;
-    patients.push(patient);
+      doctorName: newPatientDoctorSelect.value,
+      doctorId: getDoctorId(newPatientDoctorSelect.value),
+      clinicId: DEMO_CLINIC_ID
+    });
 
     const appointment = createAppointment(patient, patient.doctorName);
     completeAppointmentBooking(appointment, patient, true);
