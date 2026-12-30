@@ -1,18 +1,38 @@
+
 require("dotenv").config();
-
-const cors = require("cors");
 const express = require("express");
-
+const cors = require("cors");
+const connectDB = require("./config/db");
 const app = express();
-const port = process.env.PORT || 5000;
-
+const PORT = process.env.PORT || 5000;
 app.use(cors());
 app.use(express.json());
 
-app.get("/", (_request, response) => {
-  response.status(200).json({ message: "ClinicX backend is running." });
-});
+app.use(
+    "/api/clinics",
+    require("./routes/clinicRoutes")
+);
 
-app.listen(port, () => {
-  console.log(`ClinicX backend listening on port ${port}.`);
+app.use(
+    "/api/subscriptions",
+    require("./routes/subscriptionRoutes")
+);
+
+app.use(
+    "/api/superadmin",
+    require("./routes/superAdminRoutes")
+);
+app.get("/", (req, res) => {
+    res.status(200).json({
+        message: "Hospital Management System API is running."
+    });
 });
+const startServer = async () => {
+    await connectDB();
+
+    app.listen(PORT, () => {
+        console.log(`HMS server running on port ${PORT}`);
+    });
+};
+
+startServer();
