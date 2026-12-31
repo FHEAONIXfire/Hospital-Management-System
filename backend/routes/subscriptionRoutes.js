@@ -3,7 +3,7 @@ const express = require("express");
 const router = express.Router();
 
 const Subscription = require("../models/Subscription");
-const Clinic = require("../models/Clinic");
+const Clinic = require("../models/clinic");
 
 const plans = {
     Basic: 999,

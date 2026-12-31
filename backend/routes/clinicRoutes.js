@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const Clinic = require("../models/Clinic");
+const Clinic = require("../models/clinic");
 router.post("/register", async (req, res) => {
     try {
         const {
